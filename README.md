@@ -13,7 +13,7 @@ A customizable **Dynamic Island** utility for Windows 10 & 11 built with **.NET 
 
 <!-- Tip: On GitHub, edit README.md and drag & drop assets/demo.mp4 here to embed a native inline video player -->
 [Watch Demo Video (assets/demo.mp4)](assets/demo.mp4)
-
+C:\Users\samet\Desktop\KODLAMA\windowsDynamicIsland\assets\demo.mp4
 ---
 
 ## Features
