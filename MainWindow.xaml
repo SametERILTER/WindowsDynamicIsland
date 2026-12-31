@@ -1254,7 +1254,7 @@
                         </Grid>
 
                         <!-- TAB 2: APPLE WEATHER WIDGET -->
-                        <Grid x:Name="WeatherTabView" Opacity="0" IsHitTestVisible="False">
+                        <Grid x:Name="WeatherTabView" Opacity="0" IsHitTestVisible="False" Visibility="Collapsed">
                             <Grid.RenderTransform>
                                 <TranslateTransform x:Name="WeatherTabTransform" X="50"/>
                             </Grid.RenderTransform>
@@ -1317,7 +1317,7 @@
                         </Grid>
 
                         <!-- TAB 3: APPLE SYSTEM HARDWARE MONITOR -->
-                        <Grid x:Name="SystemTabView" Opacity="0" IsHitTestVisible="False">
+                        <Grid x:Name="SystemTabView" Opacity="0" IsHitTestVisible="False" Visibility="Collapsed">
                             <Grid.RenderTransform>
                                 <TranslateTransform x:Name="SystemTabTransform" X="50"/>
                             </Grid.RenderTransform>
@@ -1389,7 +1389,7 @@
                         </Grid>
 
                         <!-- TAB 4: ANTIGRAVITY AI PLATFORM (Clean Apple Layout: No Icons, Soft Blur Agent Indicator, Model Bars & %) -->
-                        <Grid x:Name="AgyTabView" Opacity="0" IsHitTestVisible="False">
+                        <Grid x:Name="AgyTabView" Opacity="0" IsHitTestVisible="False" Visibility="Collapsed">
                             <Grid.RenderTransform>
                                 <TranslateTransform x:Name="AgyTabTransform" X="50"/>
                             </Grid.RenderTransform>
@@ -1475,7 +1475,7 @@
                         </Grid>
 
                         <!-- TAB 5: ZAMANLAYICI & KRONOMETRE (Apple Stopwatch & Timer) -->
-                        <Grid x:Name="TimerTabView" Opacity="0" IsHitTestVisible="False">
+                        <Grid x:Name="TimerTabView" Opacity="0" IsHitTestVisible="False" Visibility="Collapsed">
                             <Grid.RenderTransform>
                                 <TranslateTransform x:Name="TimerTabTransform" X="50"/>
                             </Grid.RenderTransform>
@@ -1585,7 +1585,7 @@
                         </Grid>
 
                         <!-- TAB 6: TAKVİM (Apple Calendar 2-Column Widget) -->
-                        <Grid x:Name="CalendarTabView" Opacity="0" IsHitTestVisible="False">
+                        <Grid x:Name="CalendarTabView" Opacity="0" IsHitTestVisible="False" Visibility="Collapsed">
                             <Grid.RenderTransform>
                                 <TranslateTransform x:Name="CalendarTabTransform" X="50"/>
                             </Grid.RenderTransform>
@@ -1635,7 +1635,7 @@
                         </Grid>
 
                         <!-- TAB 8: APPLE CLIPBOARD MANAGER WIDGET -->
-                        <Grid x:Name="ClipboardTabView" Opacity="0" IsHitTestVisible="False">
+                        <Grid x:Name="ClipboardTabView" Opacity="0" IsHitTestVisible="False" Visibility="Collapsed">
                             <Grid.RenderTransform>
                                 <TranslateTransform x:Name="ClipboardTabTransform" X="50"/>
                             </Grid.RenderTransform>
