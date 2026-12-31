@@ -33,6 +33,10 @@ https://github.com/user-attachments/assets/15f85ba0-2955-4ace-bc0a-f309d8f7d347
 - **Clipboard History:** Native clipboard format listener supporting text, URLs, code snippets, and live hex color previews with one-click copy.
 - **AI Status Tab:** Live status and activity tracking for local AI agent sessions.
 
+<p align="center">
+  <img src="assets/timer.png" alt="Windows Dynamic Island - Stopwatch and Countdown Timer" width="560" />
+</p>
+
 ### Quick Drop Shelf (Island Shelf)
 - Drag and drop files or images directly onto the island to keep them accessible across apps.
 - Drag files right back out into Discord, Slack, browsers, or Explorer.
