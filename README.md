@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/15f85ba0-2955-4ace-bc0a-f309d8f7d347
+
 # Windows Dynamic Island
 
 A customizable **Dynamic Island** utility for Windows 10 & 11 built with **.NET 8** and **WPF**. Features smooth high-refresh-rate morphing animations (up to 144Hz), **Notch** and **Floating Pill** layouts, live media controls, Formula 1 telemetry, weather, system monitoring, clipboard history, and a drag-and-drop file shelf.
