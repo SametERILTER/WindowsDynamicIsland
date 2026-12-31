@@ -55,6 +55,10 @@ https://github.com/user-attachments/assets/15f85ba0-2955-4ace-bc0a-f309d8f7d347
 - **Compact Bar Toggles:** Choose which elements appear in compact mode (Clock, Date, Battery, Weather, Shelf Counter).
 - **Startup & Pinning:** Launch on Windows startup and always-on-top pinning.
 
+<p align="center">
+  <img src="assets/blur.png" alt="Windows Dynamic Island - Frosted Glass Blur Effect" width="560" />
+</p>
+
 ---
 
 ## Tech Stack
