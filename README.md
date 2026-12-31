@@ -34,7 +34,9 @@ https://github.com/user-attachments/assets/15f85ba0-2955-4ace-bc0a-f309d8f7d347
 - **AI Status Tab:** Live status and activity tracking for local AI agent sessions.
 
 <p align="center">
-  <img src="assets/timer.png" alt="Windows Dynamic Island - Stopwatch and Countdown Timer" width="560" />
+  <img src="assets/weather.png" alt="Windows Dynamic Island - Weather" width="48%" />
+  &nbsp;
+  <img src="assets/timer.png" alt="Windows Dynamic Island - Stopwatch and Countdown Timer" width="48%" />
 </p>
 
 ### Quick Drop Shelf (Island Shelf)
