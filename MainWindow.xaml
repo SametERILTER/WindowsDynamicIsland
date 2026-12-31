@@ -50,12 +50,16 @@
         <!-- Mini Gear / Action Button Style -->
         <Style x:Key="MiniGearButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Width" Value="24"/>
+            <Setter Property="Height" Value="24"/>
+            <Setter Property="Padding" Value="0"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="btnBorder" Background="{TemplateBinding Background}" CornerRadius="12" Width="24" Height="24">
+                        <Border x:Name="btnBorder" Background="{TemplateBinding Background}"
+                                CornerRadius="12" Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -1711,9 +1715,9 @@
 
                                     <!-- Actions: Snip (Screenshot) & Clear Buttons -->
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                                        <Button Style="{StaticResource MiniGearButtonStyle}" Padding="6,2" Margin="0,0,4,0" Width="Auto"
+                                        <Button Style="{StaticResource MiniGearButtonStyle}" Padding="7,3" Margin="0,0,4,0" Width="Auto" Height="Auto"
                                                 Click="QuickScreenshot_Click" ToolTip="Capture Screenshot (Win+Shift+S)">
-                                            <StackPanel Orientation="Horizontal" Margin="4,0">
+                                            <StackPanel Orientation="Horizontal">
                                                 <Path Data="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"
                                                       Stroke="#0A84FF" StrokeThickness="1.5" Width="10" Height="10" Stretch="Uniform" VerticalAlignment="Center"/>
                                                 <TextBlock Text="Snip" Foreground="#0A84FF" FontSize="10.5" FontWeight="SemiBold" Margin="4,0,0,0" VerticalAlignment="Center"/>
@@ -1721,9 +1725,9 @@
                                         </Button>
 
                                         <Button HorizontalAlignment="Right" VerticalAlignment="Center"
-                                                Style="{StaticResource MiniGearButtonStyle}" Padding="8,2" Margin="0,0,4,0" Width="Auto"
+                                                Style="{StaticResource MiniGearButtonStyle}" Padding="8,3" Margin="0,0,2,0" Width="Auto" Height="Auto"
                                                 Click="ClearShelf_Click" ToolTip="Clear All">
-                                            <TextBlock Text="Clear" Foreground="#FF453A" FontSize="10.5" FontWeight="SemiBold" Margin="2,0"/>
+                                            <TextBlock Text="Clear" Foreground="#FF453A" FontSize="10.5" FontWeight="SemiBold"/>
                                         </Button>
                                     </StackPanel>
                                 </Grid>
