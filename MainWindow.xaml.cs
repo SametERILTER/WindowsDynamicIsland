@@ -3014,7 +3014,7 @@ namespace WindowsDynamicIsland
                 WeatherCityText.Text = data.City;
                 WeatherFeelsText.Text = $"{Math.Round(data.FeelsLike)}°";
                 WeatherHumidityText.Text = $"{data.Humidity}%";
-                WeatherWindText.Text = $"{Math.Round(data.WindSpeed)} km/s";
+                WeatherWindText.Text = $"{Math.Round(data.WindSpeed)} km/h";
 
                 CompactWeatherTempText.Text = $"{Math.Round(data.Temperature)}°";
 
