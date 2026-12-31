@@ -11,8 +11,8 @@ A customizable **Dynamic Island** utility for Windows 10 & 11 built with **.NET 
 
 ## Preview
 
-<!-- Drag & drop a 60fps .mp4 demo video or screenshots here on GitHub! -->
-> *Demo video & screenshots coming soon.*
+<!-- Tip: On GitHub, edit README.md and drag & drop assets/demo.mp4 here to embed a native inline video player -->
+[Watch Demo Video (assets/demo.mp4)](assets/demo.mp4)
 
 ---
 
@@ -69,7 +69,7 @@ A customizable **Dynamic Island** utility for Windows 10 & 11 built with **.NET 
 
 ### Build & Run
 ```bash
-git clone https://github.com/<your-username>/WindowsDynamicIsland.git
+git clone https://github.com/SametERILTER/WindowsDynamicIsland.git
 cd WindowsDynamicIsland
 dotnet run
 ```
