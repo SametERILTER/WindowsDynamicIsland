@@ -39,7 +39,7 @@ https://github.com/user-attachments/assets/15f85ba0-2955-4ace-bc0a-f309d8f7d347
 - **Auto-Screenshot Integration:** Automatically captures `Win + Shift + S` snips onto the shelf with one-click snip trigger.
 
 <p align="center">
-  <img src="assets/island-shelf.png" alt="Windows Dynamic Island - Media Player and Island Shelf" width="560" />
+  <img src="assets/island_shelf.png" alt="Windows Dynamic Island - Media Player and Island Shelf" width="560" />
 </p>
 
 ### Deep Customization
@@ -76,6 +76,7 @@ git clone https://github.com/SametERILTER/WindowsDynamicIsland.git
 cd WindowsDynamicIsland
 dotnet run
 ```
+Or double-click `start.bat` to launch (automatically builds on first run if needed).
 
 ### Build Release Executable
 ```bash

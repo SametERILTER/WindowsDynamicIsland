@@ -24,7 +24,6 @@ bld/
 ## Local / Temporary files
 err.txt
 out.txt
-Baslat.bat
 *.tmp
 *.bak
 .DS_Store
