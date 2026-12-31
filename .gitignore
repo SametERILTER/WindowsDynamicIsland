@@ -1,0 +1,31 @@
+## .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+*.log
+
+## Build & Publish outputs
+publish/
+Release/
+Debug/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+
+## Local / Temporary files
+err.txt
+out.txt
+Baslat.bat
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db

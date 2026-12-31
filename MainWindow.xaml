@@ -1,0 +1,2276 @@
+<Window x:Class="WindowsDynamicIsland.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dynamic Island"
+        Width="500" Height="650"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        UseLayoutRounding="True"
+        FontFamily="Segoe UI Variable, Segoe UI, sans-serif"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType"
+        WindowStartupLocation="Manual"
+        AllowDrop="True"
+        PreviewDragEnter="Window_DragEnter"
+        PreviewDragOver="Window_DragOver"
+        DragLeave="Window_DragLeave"
+        PreviewDrop="Window_Drop">
+
+    <Window.Resources>
+        <!-- Apple iOS Toggle Switch Style -->
+        <Style x:Key="iOSToggleSwitch" TargetType="CheckBox">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Grid Width="38" Height="22">
+                            <Border x:Name="track" Background="#383842" CornerRadius="11"
+                                    BorderBrush="#484854" BorderThickness="0.5"/>
+                            <Border x:Name="thumb" Width="18" Height="18" CornerRadius="9"
+                                    Background="#FFFFFF" HorizontalAlignment="Left" Margin="2,0,0,0"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="track" Property="Background" Value="#30D158"/>
+                                <Setter TargetName="track" Property="BorderBrush" Value="#30D158"/>
+                                <Setter TargetName="thumb" Property="HorizontalAlignment" Value="Right"/>
+                                <Setter TargetName="thumb" Property="Margin" Value="0,0,2,0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Mini Gear / Action Button Style -->
+        <Style x:Key="MiniGearButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="btnBorder" Background="{TemplateBinding Background}" CornerRadius="12" Width="24" Height="24">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="btnBorder" Property="Background" Value="#25FFFFFF"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="btnBorder" Property="Background" Value="#40FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Apple Segmented Tab Item Style -->
+        <Style x:Key="SegmentedTabButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="7,3"/>
+            <Setter Property="Margin" Value="1,0"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#1EFFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Modern Rounded Player Button Style -->
+        <Style x:Key="PlayerButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="btnBorder" Background="{TemplateBinding Background}" CornerRadius="16" Width="32" Height="32">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="btnBorder" Property="Background" Value="#22FFFFFF"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="btnBorder" Property="Background" Value="#38FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Transparent Play/Pause Button Style -->
+        <Style x:Key="PlayTransparentButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="btnBorder" Background="{TemplateBinding Background}" CornerRadius="18" Width="36" Height="36">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="btnBorder" Property="Background" Value="#28FFFFFF"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="btnBorder" Property="Background" Value="#44FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Sleek Apple Pill Button Style for F1 Sub-Navigation -->
+        <Style x:Key="F1SubTabButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#1FFFFFFF"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="10" Padding="8,3" BorderBrush="#25FFFFFF" BorderThickness="0.6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#34FFFFFF"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#4CFFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Sleek Apple Pill Button Style for F1 Day Tabs -->
+        <Style x:Key="F1DayTabButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="7" Padding="9,3">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- Apple iOS Slider Style -->
+        <Style x:Key="iOSSlider" TargetType="Slider">
+            <Setter Property="Stylus.IsPressAndHoldEnabled" Value="False"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Height" Value="22"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Slider">
+                        <Grid VerticalAlignment="Center">
+                            <Border Height="4" CornerRadius="2" Background="#383844"/>
+                            <Track x:Name="PART_Track">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="{x:Static Slider.DecreaseLarge}">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate>
+                                                <Border Height="4" CornerRadius="2" Background="#0A84FF"/>
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.DecreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb Width="16" Height="16" Cursor="Hand">
+                                        <Thumb.Template>
+                                            <ControlTemplate>
+                                                <Border Width="16" Height="16" CornerRadius="8" Background="#FFFFFF">
+                                                    <Border.Effect>
+                                                        <DropShadowEffect BlurRadius="4" ShadowDepth="1" Opacity="0.35" Direction="270"/>
+                                                    </Border.Effect>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="{x:Static Slider.IncreaseLarge}">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate>
+                                                <Border Background="Transparent"/>
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.IncreaseRepeatButton>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Apple Minimalist Ultra-Thin ScrollBar Style -->
+        <Style x:Key="AppleScrollBarThumb" TargetType="{x:Type Thumb}">
+            <Setter Property="IsTabStop" Value="False"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Thumb}">
+                        <Border Background="#35FFFFFF" CornerRadius="2.5" Margin="1,0"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="AppleScrollBar" TargetType="{x:Type ScrollBar}">
+            <Setter Property="Width" Value="5"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ScrollBar}">
+                        <Grid Background="Transparent">
+                            <Track x:Name="PART_Track" IsDirectionReversed="True">
+                                <Track.Thumb>
+                                    <Thumb Style="{StaticResource AppleScrollBarThumb}"/>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="AppleScrollViewerStyle" TargetType="{x:Type ScrollViewer}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ScrollViewer}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <ScrollContentPresenter Grid.Column="0"/>
+                            <ScrollBar x:Name="PART_VerticalScrollBar" Grid.Column="1"
+                                       Style="{StaticResource AppleScrollBar}"
+                                       Value="{TemplateBinding VerticalOffset}"
+                                       Maximum="{TemplateBinding ScrollableHeight}"
+                                       ViewportSize="{TemplateBinding ViewportHeight}"
+                                       Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Apple Settings Appearance Theme Tile Style -->
+        <Style x:Key="ThemeTileStyle" TargetType="Border">
+            <Setter Property="Height" Value="56"/>
+            <Setter Property="Margin" Value="3"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Background" Value="#12FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#18FFFFFF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#1EFFFFFF"/>
+                    <Setter Property="BorderBrush" Value="#35FFFFFF"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Segmented Tab Switcher Button Style (For Theme Target Switcher) -->
+        <Style x:Key="ThemeSegmentBtnStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="btnBorder" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid x:Name="RootGrid" Background="{x:Null}" VerticalAlignment="Top" HorizontalAlignment="Center" Width="500" Height="650">
+
+        <!-- Main Notch Container: Solid #000000 or Frosted Blur background, clipped by organic G2 Bezier -->
+        <Grid x:Name="Island"
+              Width="500" Height="650"
+              Background="#000000"
+              RenderTransformOrigin="0.5, 0"
+              AllowDrop="True"
+              MouseEnter="Island_MouseEnter"
+              MouseLeave="Island_MouseLeave"
+              MouseLeftButtonDown="Island_MouseLeftButtonDown">
+            <Grid.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform x:Name="IslandScale" ScaleX="1" ScaleY="1"/>
+                    <TranslateTransform x:Name="IslandTranslate" X="0" Y="0"/>
+                </TransformGroup>
+            </Grid.RenderTransform>
+
+            <!-- Frosted backdrop: blurred desktop snapshot + dark tint (visible only when expanded and blur is on) -->
+            <Grid x:Name="BlurLayer" Opacity="0" IsHitTestVisible="False" ClipToBounds="True">
+                <Image x:Name="BlurBackdropImage" Stretch="Fill" Width="580" Height="650"
+                       HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,0,0,0">
+                    <Image.Effect>
+                        <BlurEffect x:Name="BlurBackdropEffect" Radius="35" KernelType="Gaussian" RenderingBias="Performance"/>
+                    </Image.Effect>
+                </Image>
+                <Border x:Name="BlurTintBorder" Background="#101018" Opacity="0.65"/>
+            </Grid>
+
+            <!-- 1. COMPACT VIEW (Minimal Notch Content) -->
+            <Grid x:Name="CompactView" Width="200" Height="34"
+                  HorizontalAlignment="Center" VerticalAlignment="Top"
+                  RenderTransformOrigin="0.5,0">
+                <Grid.RenderTransform>
+                    <ScaleTransform x:Name="CompactScale" ScaleX="1" ScaleY="1"/>
+                </Grid.RenderTransform>
+
+                <!-- 1A. CLOCK & BATTERY IDLE VIEW (When no music is playing) -->
+                <Grid x:Name="CompactIdleGrid" Margin="14,0,14,0" VerticalAlignment="Center" Visibility="Visible"
+                      RenderTransformOrigin="0.5,0.5">
+                    <Grid.RenderTransform>
+                        <ScaleTransform x:Name="CompactIdleScale" ScaleX="1" ScaleY="1"/>
+                    </Grid.RenderTransform>
+                    <!-- Left: Customizable Idle Elements (Clock, Date, Weather, Shelf Pill) -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <!-- Digital Clock -->
+                        <TextBlock x:Name="CompactClockText" Text="12:00"
+                                   Foreground="#FFFFFF" FontSize="12.5" FontWeight="Bold"
+                                   VerticalAlignment="Center"/>
+
+                        <!-- Date Badge (e.g. 8 Kas) -->
+                        <TextBlock x:Name="CompactDateText" Text="8 Kas"
+                                   Foreground="#A5A5AF" FontSize="11" FontWeight="SemiBold"
+                                   Margin="6,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+
+                        <!-- Weather Mini-Pill (Icon & Temp e.g. 18°) -->
+                        <StackPanel x:Name="CompactWeatherPill" Orientation="Horizontal" VerticalAlignment="Center" Margin="7,0,0,0" Visibility="Collapsed">
+                            <Path x:Name="CompactWeatherIcon"
+                                  Data="M12 2v2 M4.93 4.93l1.41 1.41 M20 12h2 M19.07 4.93l-1.41 1.41 M15.947 12.65a4 4 0 0 0-5.925-4.128 M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"
+                                  Stroke="#FFD60A" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                  Width="11" Height="11" Stretch="Uniform" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="CompactWeatherTempText" Text="18°"
+                                       Foreground="#FFFFFF" FontSize="11" FontWeight="Bold" Margin="3,0,0,0"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- Compact Shelf Pill (Idle) -->
+                        <Border x:Name="CompactShelfIdlePill" Background="#260A84FF" CornerRadius="8" Padding="5,1.5" Margin="7,0,0,0"
+                                VerticalAlignment="Center" Cursor="Hand" MouseLeftButtonDown="CompactShelfPill_Click"
+                                Visibility="Collapsed" ToolTip="Island Shelf (Click to open)">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Path Data="M19 11H5m14 0a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2m14 0V9a2 2 0 0 0-2-2M5 11V9a2 2 0 0 1 2-2m0 0V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2M7 7h10"
+                                      Stroke="#0A84FF" StrokeThickness="1.5" Width="9" Height="9" Stretch="Uniform" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="CompactShelfIdleCountText" Text="1" Foreground="#0A84FF" FontSize="9.5" FontWeight="Bold" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Right: Battery Indicator & Privacy Dots (Apple Mic/Cam 🟠🟢) -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <!-- Apple Privacy Dots (Idle) -->
+                        <StackPanel x:Name="PrivacyIdlePanel" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,6,0">
+                            <Border x:Name="PrivacyCamIdleDot" Width="6" Height="6" CornerRadius="3" Background="#30D158" Margin="2,0" Visibility="Collapsed" ToolTip="Camera in use"/>
+                            <Border x:Name="PrivacyMicIdleDot" Width="6" Height="6" CornerRadius="3" Background="#FF9F0A" Margin="2,0" Visibility="Collapsed" ToolTip="Microphone in use"/>
+                        </StackPanel>
+
+                        <StackPanel x:Name="CompactBatteryPill" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Path x:Name="CompactBatteryChargeIcon"
+                                  Data="M7 2v8h3v12l7-13h-5l5-7z"
+                                  Fill="#30D158" Width="9" Height="9" Stretch="Uniform" Margin="0,0,4,0" Visibility="Collapsed"/>
+                            <Border Width="19" Height="10" BorderBrush="#8A8A96" BorderThickness="1" CornerRadius="3" Padding="1" VerticalAlignment="Center">
+                                <Border x:Name="CompactBatteryFillBar" HorizontalAlignment="Left" Background="#30D158" CornerRadius="1.5" Width="13"/>
+                            </Border>
+                            <Border Width="1.5" Height="4" Background="#8A8A96" CornerRadius="0,1,1,0" VerticalAlignment="Center" Margin="1,0,0,0"/>
+                            <TextBlock x:Name="CompactBatteryPercentText" Text="100%" Foreground="#FFFFFF" FontSize="10.5" FontWeight="Bold" Margin="5,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+
+                <!-- 1B. MEDIA ACTIVE VIEW (When music is playing) -->
+                <Grid x:Name="CompactMediaGrid" Margin="12,0,12,0" VerticalAlignment="Center" Visibility="Collapsed"
+                      RenderTransformOrigin="0.5,0.5">
+                    <Grid.RenderTransform>
+                        <ScaleTransform x:Name="CompactMediaScale" ScaleX="1" ScaleY="1"/>
+                    </Grid.RenderTransform>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Compact Left Icon / Rounded Square Art -->
+                    <Border Grid.Column="0" x:Name="CompactThumbBorder" Width="20" Height="20" CornerRadius="5" ClipToBounds="True" Margin="0,0,6,0" RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform>
+                            <ScaleTransform x:Name="CompactThumbScale" ScaleX="1" ScaleY="1"/>
+                        </Border.RenderTransform>
+                        <Border.Background>
+                            <ImageBrush x:Name="CompactThumbBrush" Stretch="UniformToFill"/>
+                        </Border.Background>
+                        <Path x:Name="CompactDefaultIcon"
+                              Data="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"
+                              Fill="#1DB954" Width="11" Height="11" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+
+                    <!-- Compact Title Marquee -->
+                    <Grid Grid.Column="1" x:Name="CompactTitleContainer" Height="20" ClipToBounds="True">
+                        <TextBlock x:Name="CompactTitleText" Text="Song Title"
+                                   Foreground="#EEEEEE" FontSize="11" FontWeight="SemiBold"
+                                   VerticalAlignment="Center" HorizontalAlignment="Left">
+                            <TextBlock.RenderTransform>
+                                <TranslateTransform x:Name="CompactTitleTransform" X="0"/>
+                            </TextBlock.RenderTransform>
+                        </TextBlock>
+                    </Grid>
+
+                    <!-- Compact Shelf Pill (Media) -->
+                    <Border x:Name="CompactShelfMediaPill" Grid.Column="2" Background="#260A84FF" CornerRadius="8" Padding="5,1.5" Margin="4,0,2,0"
+                            VerticalAlignment="Center" Cursor="Hand" MouseLeftButtonDown="CompactShelfPill_Click"
+                            Visibility="Collapsed" ToolTip="Island Shelf (Click to open)">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Path Data="M19 11H5m14 0a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2m14 0V9a2 2 0 0 0-2-2M5 11V9a2 2 0 0 1 2-2m0 0V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2M7 7h10"
+                                  Stroke="#0A84FF" StrokeThickness="1.5" Width="9" Height="9" Stretch="Uniform" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="CompactShelfMediaCountText" Text="1" Foreground="#0A84FF" FontSize="9.5" FontWeight="Bold" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Apple Privacy Dots (Media) -->
+                    <StackPanel x:Name="PrivacyMediaPanel" Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="4,0,2,0">
+                        <Border x:Name="PrivacyCamMediaDot" Width="6" Height="6" CornerRadius="3" Background="#30D158" Margin="2,0" Visibility="Collapsed" ToolTip="Camera in use"/>
+                        <Border x:Name="PrivacyMicMediaDot" Width="6" Height="6" CornerRadius="3" Background="#FF9F0A" Margin="2,0" Visibility="Collapsed" ToolTip="Microphone in use"/>
+                    </StackPanel>
+
+                    <!-- Compact Waveform / Equalizer -->
+                    <StackPanel x:Name="EqualizerPanel" Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0,0,0">
+                        <Border Width="3" Height="14" Background="#1DB954" CornerRadius="1.5" Margin="1,0" RenderTransformOrigin="0.5,0.5">
+                            <Border.RenderTransform><ScaleTransform x:Name="Wave1" ScaleY="0.3"/></Border.RenderTransform>
+                        </Border>
+                        <Border Width="3" Height="14" Background="#1DB954" CornerRadius="1.5" Margin="1,0" RenderTransformOrigin="0.5,0.5">
+                            <Border.RenderTransform><ScaleTransform x:Name="Wave2" ScaleY="0.3"/></Border.RenderTransform>
+                        </Border>
+                        <Border Width="3" Height="14" Background="#1DB954" CornerRadius="1.5" Margin="1,0" RenderTransformOrigin="0.5,0.5">
+                            <Border.RenderTransform><ScaleTransform x:Name="Wave3" ScaleY="0.3"/></Border.RenderTransform>
+                        </Border>
+                        <Border Width="3" Height="14" Background="#1DB954" CornerRadius="1.5" Margin="1,0" RenderTransformOrigin="0.5,0.5">
+                            <Border.RenderTransform><ScaleTransform x:Name="Wave4" ScaleY="0.3"/></Border.RenderTransform>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+
+            <!-- 2. NOTIFICATION VIEW -->
+            <Grid x:Name="NotificationView" Width="340" Height="52"
+                  HorizontalAlignment="Center" VerticalAlignment="Top"
+                  Opacity="0" IsHitTestVisible="False">
+                <Grid Margin="12,0" VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border x:Name="NotificationIconBorder" Width="32" Height="32" CornerRadius="16" Background="#282832">
+                        <Path x:Name="NotificationIconPath"
+                              Data="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"
+                              Fill="#F4A261" Width="16" Height="16" Stretch="Uniform"/>
+                    </Border>
+                    <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="NotificationAppText" Text="Notification" Foreground="#A5A5AF" FontSize="11" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="NotificationMsgText" Text="" Foreground="#FFFFFF" FontSize="13" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+
+            <!-- 2B. VOLUME HUD FLYOUT VIEW (Apple iOS/macOS Volume Pill) -->
+            <Grid x:Name="VolumeHudView" Width="256" Height="44"
+                  HorizontalAlignment="Center" VerticalAlignment="Top"
+                  Opacity="0" IsHitTestVisible="False"
+                  RenderTransformOrigin="0.5,0.5">
+                <Grid.RenderTransform>
+                    <ScaleTransform x:Name="VolumeHudScale" ScaleX="1" ScaleY="1"/>
+                </Grid.RenderTransform>
+                <Grid Margin="16,0" VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Speaker Icon -->
+                    <Path x:Name="VolumeHudIcon" Grid.Column="0"
+                          Data="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"
+                          Fill="#FFFFFF" Width="15" Height="15" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,10,0"/>
+
+                    <!-- Volume Bar Track -->
+                    <Border Grid.Column="1" Height="7" Background="#26262E" CornerRadius="3.5" VerticalAlignment="Center" ClipToBounds="True">
+                        <Border x:Name="VolumeHudFill" Background="#FFFFFF" CornerRadius="3.5" HorizontalAlignment="Left" Width="70"/>
+                    </Border>
+
+                    <!-- Volume Percentage -->
+                    <TextBlock x:Name="VolumeHudText" Grid.Column="2" Text="50%" Foreground="#FFFFFF"
+                               FontSize="11.5" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                </Grid>
+            </Grid>
+
+            <!-- 2C. DRAG & DROP SHELF TARGET OVERLAY (Pure visual HUD; hit-test transparent so it never blocks drops) -->
+            <Grid x:Name="DropTargetOverlay" Width="436" Height="130"
+                  HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,10,0,0"
+                  Opacity="0" IsHitTestVisible="False" Visibility="Collapsed">
+                <Border Background="#200A84FF" BorderBrush="#0A84FF" BorderThickness="1.5" CornerRadius="18">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#0A84FF" BlurRadius="25" ShadowDepth="0" Opacity="0.4"/>
+                    </Border.Effect>
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <!-- Apple Tray Icon -->
+                        <Border Width="38" Height="38" CornerRadius="19" Background="#350A84FF" HorizontalAlignment="Center" Margin="0,0,0,6">
+                            <Path Data="M12 3v11m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
+                                  Stroke="#0A84FF" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                  Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="Drop to Island Shelf" Foreground="#FFFFFF" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Store files or photos underneath the island" Foreground="#8E8E96" FontSize="11" Margin="0,2,0,0" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- 3. EXPANDED VIEW CONTAINER -->
+            <Grid x:Name="ExpandedView" Width="436" Margin="0,14,0,10"
+                  HorizontalAlignment="Center" VerticalAlignment="Top"
+                  Opacity="0" IsHitTestVisible="False"
+                  RenderTransformOrigin="0.5,0">
+                <Grid.RenderTransform>
+                    <ScaleTransform x:Name="ExpandedScale" ScaleX="0.92" ScaleY="0.92"/>
+                </Grid.RenderTransform>
+
+                <!-- PAGE 1: MAIN CONTENT (With Apple Segmented Tabs) -->
+                <Grid x:Name="MainContentPage" Opacity="1">
+                    <Grid.RenderTransform>
+                        <TranslateTransform x:Name="MainPageTransform" X="0"/>
+                    </Grid.RenderTransform>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/> <!-- Top Bar: Settings, Tabs, Battery -->
+                        <RowDefinition Height="Auto"/> <!-- Content: Media or Weather -->
+                        <RowDefinition Height="Auto"/> <!-- Row 2: Shelf Tray (Ada Rafı) -->
+                    </Grid.RowDefinitions>
+
+                    <!-- Top Bar: Settings Button & Screenshot Button (Left), Apple Segmented Tab (Center), Battery (Right) -->
+                    <Grid Grid.Row="0" Margin="14,0,14,10">
+                        <!-- Settings & Screenshot Buttons (Left) -->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+                            <Button x:Name="SettingsButton"
+                                    Style="{StaticResource MiniGearButtonStyle}"
+                                    Click="OpenSettings_Click" ToolTip="Settings">
+                                <Path Data="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"
+                                      Fill="#8A8A96" Width="13" Height="13" Stretch="Uniform"/>
+                            </Button>
+                            <Button x:Name="ScreenshotTopButton" Margin="4,0,0,0"
+                                    Style="{StaticResource MiniGearButtonStyle}"
+                                    Click="QuickScreenshot_Click" ToolTip="📸 Quick Screenshot (Win+Shift+S) &amp; Add to Shelf">
+                                <Path Data="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"
+                                      Stroke="#8A8A96" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      Width="13" Height="13" Stretch="Uniform"/>
+                            </Button>
+                        </StackPanel>
+
+                        <!-- Apple Adaptive Icon-Pill Segmented Tab Switcher (Center) -->
+                        <Border HorizontalAlignment="Center" Background="Transparent" Padding="0">
+                            <StackPanel Orientation="Horizontal">
+                                <!-- 1. Media Tab -->
+                                <Button x:Name="TabMediaBtn" Style="{StaticResource SegmentedTabButtonStyle}" Click="TabMedia_Click" Background="#24FFFFFF" ToolTip="Media">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path x:Name="TabMediaIcon"
+                                              Data="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19 M18 13a3 3 0 1 1 0 6 3 3 0 0 1 0-6z M6 16a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"
+                                              Stroke="#FFFFFF" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                              Width="11" Height="11" Stretch="Uniform" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="TabMediaText" Text="Media" Foreground="#FFFFFF" FontSize="10" FontWeight="Bold" Margin="4,0,0,0" VerticalAlignment="Center" Visibility="Visible"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <!-- 2. F1 Tab -->
+                                <Button x:Name="TabF1Btn" Style="{StaticResource SegmentedTabButtonStyle}" Click="TabF1_Click" Background="Transparent" ToolTip="Formula 1">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path x:Name="TabF1Icon"
+                                              Data="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z M4 22v-7"
+                                              Stroke="#7E7E86" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                              Width="11" Height="11" Stretch="Uniform" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="TabF1Text" Text="F1" Foreground="#7E7E86" FontSize="10" FontWeight="SemiBold" Margin="4,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <!-- 3. Weather Tab -->
+                                <Button x:Name="TabWeatherBtn" Style="{StaticResource SegmentedTabButtonStyle}" Click="TabWeather_Click" Background="Transparent" ToolTip="Weather">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path x:Name="TabWeatherIcon"
+                                              Data="M12 2v2 M4.93 4.93l1.41 1.41 M20 12h2 M19.07 4.93l-1.41 1.41 M15.947 12.65a4 4 0 0 0-5.925-4.128 M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"
+                                              Stroke="#7E7E86" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                              Width="11" Height="11" Stretch="Uniform" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="TabWeatherText" Text="Weather" Foreground="#7E7E86" FontSize="10" FontWeight="SemiBold" Margin="4,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <!-- 4. System Tab -->
+                                <Button x:Name="TabSystemBtn" Style="{StaticResource SegmentedTabButtonStyle}" Click="TabSystem_Click" Background="Transparent" ToolTip="System">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path x:Name="TabSystemIcon"
+                                              Data="M12 20v2 M12 2v2 M17 20v2 M17 2v2 M2 12h2 M2 17h2 M2 7h2 M20 12h2 M20 17h2 M20 7h2 M7 20v2 M7 2v2 M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M9 8h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"
+                                              Stroke="#7E7E86" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                              Width="11" Height="11" Stretch="Uniform" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="TabSystemText" Text="System" Foreground="#7E7E86" FontSize="10" FontWeight="SemiBold" Margin="4,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <!-- 5. Antigravity AI Tab -->
+                                <Button x:Name="TabAgyBtn" Style="{StaticResource SegmentedTabButtonStyle}" Click="TabAgy_Click" Background="Transparent" ToolTip="Antigravity AI">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path x:Name="TabAgyIcon"
+                                              Data="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"
+                                              Stroke="#7E7E86" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                              Width="11" Height="11" Stretch="Uniform" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="TabAgyText" Text="AI" Foreground="#7E7E86" FontSize="10" FontWeight="SemiBold" Margin="4,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <!-- 6. Timer & Stopwatch Tab -->
+                                <Button x:Name="TabTimerBtn" Style="{StaticResource SegmentedTabButtonStyle}" Click="TabTimer_Click" Background="Transparent" ToolTip="Timer &amp; Stopwatch">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path x:Name="TabTimerIcon"
+                                              Data="M10 2h4 M12 14l3-3 M4 14a8 8 0 1 0 16 0 8 8 0 1 0-16 0"
+                                              Stroke="#7E7E86" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                              Width="11" Height="11" Stretch="Uniform" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="TabTimerText" Text="Timer" Foreground="#7E7E86" FontSize="10" FontWeight="SemiBold" Margin="4,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <!-- 7. Calendar Tab -->
+                                <Button x:Name="TabCalendarBtn" Style="{StaticResource SegmentedTabButtonStyle}" Click="TabCalendar_Click" Background="Transparent" ToolTip="Calendar">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path x:Name="TabCalendarIcon"
+                                              Data="M8 2v4 M16 2v4 M3 10h18 M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"
+                                              Stroke="#7E7E86" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                              Width="11" Height="11" Stretch="Uniform" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="TabCalendarText" Text="Calendar" Foreground="#7E7E86" FontSize="10" FontWeight="SemiBold" Margin="4,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <!-- 8. Clipboard Tab -->
+                                <Button x:Name="TabClipboardBtn" Style="{StaticResource SegmentedTabButtonStyle}" Click="TabClipboard_Click" Background="Transparent" ToolTip="Clipboard History">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path x:Name="TabClipboardIcon"
+                                              Data="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2 M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"
+                                              Stroke="#7E7E86" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                              Width="11" Height="11" Stretch="Uniform" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="TabClipboardText" Text="Clipboard" Foreground="#7E7E86" FontSize="10" FontWeight="SemiBold" Margin="4,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Battery Indicator (Right, Bold Text) -->
+                        <StackPanel x:Name="BatteryPill" HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Path x:Name="BatteryChargeIcon"
+                                  Data="M7 2v8h3v12l7-13h-5l5-7z"
+                                  Fill="#30D158" Width="9" Height="9" Stretch="Uniform" Margin="0,0,4,0" Visibility="Collapsed"/>
+                            <Border Width="19" Height="10" BorderBrush="#8A8A96" BorderThickness="1" CornerRadius="3" Padding="1" VerticalAlignment="Center">
+                                <Border x:Name="BatteryFillBar" HorizontalAlignment="Left" Background="#30D158" CornerRadius="1.5" Width="13"/>
+                            </Border>
+                            <Border Width="1.5" Height="4" Background="#8A8A96" CornerRadius="0,1,1,0" VerticalAlignment="Center" Margin="1,0,0,0"/>
+                            <TextBlock x:Name="BatteryPercentText" Text="100%" Foreground="#FFFFFF" FontSize="10.5" FontWeight="Bold" Margin="5,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Content Rows: Tab 1 (Media) & Tab 2 (Weather) -->
+                    <Grid Grid.Row="1">
+
+                        <!-- TAB 1: MEDIA PLAYER -->
+                        <Grid x:Name="MediaTabView" Opacity="1">
+                            <Grid.RenderTransform>
+                                <TranslateTransform x:Name="MediaTabTransform" X="0"/>
+                            </Grid.RenderTransform>
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Column 0: Album Art (With Dynamic Play/Pause Scale Transition) -->
+                            <Border Grid.Column="0" x:Name="ExpandedThumbBorder" Width="92" Height="92" CornerRadius="16"
+                                    VerticalAlignment="Top" Margin="14,0,0,0" RenderTransformOrigin="0.5,0.5"
+                                    Background="#141418">
+                                <Border.RenderTransform>
+                                    <ScaleTransform x:Name="ExpandedThumbScale" ScaleX="1.0" ScaleY="1.0"/>
+                                </Border.RenderTransform>
+                                <Grid>
+                                    <Border CornerRadius="16">
+                                        <Border.Background>
+                                            <ImageBrush x:Name="ExpandedThumbBrush" Stretch="UniformToFill"/>
+                                        </Border.Background>
+                                    </Border>
+                                    <!-- Idle Decorative Music Badge (Visible when no media) -->
+                                    <Border x:Name="ExpandedIdleThumbBadge" CornerRadius="16" Visibility="Visible">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                <GradientStop Color="#1E1E28" Offset="0"/>
+                                                <GradientStop Color="#101016" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <Path x:Name="ExpandedDefaultIcon"
+                                              Data="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"
+                                              Fill="#4A4A58" Width="38" Height="38" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+
+                            <!-- Column 1: Media Details (Title, Artist, Full Timeline, Centered Controls OR Idle App Launcher) -->
+                            <Grid Grid.Column="1" Margin="14,0,12,0" VerticalAlignment="Top">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Title Marquee (Dissolve mask applied only dynamically when text overflows) -->
+                                <Grid x:Name="ExpandedTitleContainer" Grid.Row="0" Height="22" Width="216" HorizontalAlignment="Left" VerticalAlignment="Top" ClipToBounds="True">
+                                    <TextBlock x:Name="ExpandedTitleText" Text="Play Music"
+                                               Foreground="#FFFFFF" FontSize="15" FontWeight="Bold"
+                                               VerticalAlignment="Top" HorizontalAlignment="Left">
+                                        <TextBlock.RenderTransform>
+                                            <TranslateTransform x:Name="ExpandedTitleTransform" X="0"/>
+                                        </TextBlock.RenderTransform>
+                                    </TextBlock>
+                                </Grid>
+
+                                <!-- Artist -->
+                                <TextBlock x:Name="ExpandedArtistText" Grid.Row="1" Text="Choose an app to start listening"
+                                           Foreground="#94949E" FontSize="12" Margin="0,3,0,0" MaxWidth="216"
+                                           HorizontalAlignment="Left" TextTrimming="CharacterEllipsis"/>
+
+                                <!-- Row 2: Dynamic Container (Active Playback Controls VS Idle Music Apps Launcher) -->
+                                <Grid Grid.Row="2" Margin="0,3,0,0" HorizontalAlignment="Left" Width="204" VerticalAlignment="Top">
+
+                                    <!-- 1. ACTIVE PLAYER CONTROLS (Progress Bar + Centered Playback Controls) -->
+                                    <Grid x:Name="ActivePlayerControlsView" Opacity="0" Visibility="Collapsed"
+                                          RenderTransformOrigin="0.5,0.5">
+                                        <Grid.RenderTransform>
+                                            <TranslateTransform x:Name="ActiveControlsTransform" Y="0"/>
+                                        </Grid.RenderTransform>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <!-- Progress Bar Container (Interactive Seek Hit-Target) -->
+                                        <Grid Grid.Row="0" x:Name="TrackProgressContainer" Width="204" Height="10" Cursor="Hand" Background="Transparent" HorizontalAlignment="Left"
+                                              MouseLeftButtonDown="TrackProgress_MouseLeftButtonDown"
+                                              MouseMove="TrackProgress_MouseMove"
+                                              MouseLeftButtonUp="TrackProgress_MouseLeftButtonUp">
+                                            <Border Width="204" Height="4" CornerRadius="2" Background="#25252B" VerticalAlignment="Center" HorizontalAlignment="Left">
+                                                <Border CornerRadius="2" Background="#1DB954" RenderTransformOrigin="0,0.5">
+                                                    <Border.RenderTransform>
+                                                        <ScaleTransform x:Name="TrackProgressScale" ScaleX="0"/>
+                                                    </Border.RenderTransform>
+                                                </Border>
+                                            </Border>
+                                        </Grid>
+
+                                        <!-- Time Labels -->
+                                        <DockPanel Grid.Row="1" Width="204" Margin="0,1,0,0" HorizontalAlignment="Left">
+                                            <TextBlock x:Name="TrackTimeCurrent" Text="0:00" Foreground="#8E8E96" FontSize="10" FontWeight="SemiBold" DockPanel.Dock="Left"/>
+                                            <TextBlock x:Name="TrackTimeTotal" Text="0:00" Foreground="#8E8E96" FontSize="10" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                                        </DockPanel>
+
+                                        <!-- Playback Controls (Centered relative to the 204px progress bar) -->
+                                        <StackPanel Grid.Row="2" Margin="0,1,0,0" Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <Button Style="{StaticResource PlayerButtonStyle}" Click="PrevButton_Click" ToolTip="Previous">
+                                                <Path Data="M6 6c0-1.1.9-2 2-2s2 .9 2 2v12c0 1.1-.9 2-2 2s-2-.9-2-2V6zm4.5 6.8c-.8-.5-.8-1.7 0-2.2l7-4.5c.8-.5 1.9.1 1.9 1.1v9c0 1-1.1 1.6-1.9 1.1l-7-4.5z"
+                                                      Fill="#FFFFFF" Width="13" Height="13" Stretch="Uniform"/>
+                                            </Button>
+
+                                            <Button x:Name="PlayPauseButton" Style="{StaticResource PlayTransparentButtonStyle}" Margin="8,0" Click="PlayPauseButton_Click" ToolTip="Play / Pause">
+                                                <Path x:Name="PlayPauseIcon"
+                                                      Data="M8.5 5.5c-1.1-.7-2.5.1-2.5 1.5v10c0 1.4 1.4 2.2 2.5 1.5l8.5-5c1.1-.7 1.1-2.3 0-3l-8.5-5z"
+                                                      Fill="#FFFFFF" Width="16" Height="16" Stretch="Uniform"/>
+                                            </Button>
+
+                                            <Button Style="{StaticResource PlayerButtonStyle}" Click="NextButton_Click" ToolTip="Next">
+                                                <Path Data="M18 6c0-1.1-.9-2-2-2s-2 .9-2 2v12c0 1.1.9 2 2 2s2-.9 2-2V6zm-4.5 6.8c.8-.5.8-1.7 0-2.2l-7-4.5c-.8-.5-1.9.1-1.9 1.1v9c0 1 1.1 1.6 1.9 1.1l7-4.5z"
+                                                      Fill="#FFFFFF" Width="13" Height="13" Stretch="Uniform"/>
+                                            </Button>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <!-- 2. IDLE MUSIC APPS LAUNCHER (Installed Apps e.g. Spotify + YouTube) -->
+                                    <Grid x:Name="IdleMusicLauncher" Opacity="1" Visibility="Visible"
+                                          RenderTransformOrigin="0.5,0.5">
+                                        <Grid.RenderTransform>
+                                            <TranslateTransform x:Name="IdleLauncherTransform" Y="0"/>
+                                        </Grid.RenderTransform>
+
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <!-- Spotify Button -->
+                                            <Border x:Name="LaunchSpotifyBtn" Width="98" Height="36" CornerRadius="10"
+                                                    Background="#1C1DB954" BorderThickness="0"
+                                                    Margin="0,0,8,0" Cursor="Hand" MouseLeftButtonDown="LaunchSpotify_Click"
+                                                    MouseEnter="LauncherBtn_MouseEnter" MouseLeave="LauncherBtn_MouseLeave"
+                                                    RenderTransformOrigin="0.5,0.5" ToolTip="Open Spotify">
+                                                <Border.RenderTransform>
+                                                    <ScaleTransform ScaleX="1.0" ScaleY="1.0"/>
+                                                </Border.RenderTransform>
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                    <Path Data="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.563.387-.857.207-2.35-1.435-5.308-1.76-8.792-.963-.335.077-.67-.133-.746-.468-.077-.334.132-.67.467-.746 3.808-.87 7.076-.51 9.72 1.113.294.18.388.563.208.857zm1.226-2.723c-.226.367-.708.482-1.075.257-2.687-1.652-6.785-2.131-9.965-1.166-.413.126-.85-.11-.975-.523-.125-.414.11-.85.523-.976 3.633-1.103 8.147-.568 11.235 1.332.367.226.482.708.257 1.076zm.105-2.836C14.692 9.07 9.387 8.89 6.297 9.828c-.495.15-1.02-.13-1.17-.624-.15-.495.13-1.02.624-1.17 3.553-1.078 9.42-.87 13.125 1.33.445.264.59.843.325 1.288-.264.444-.843.59-1.288.325z"
+                                                          Fill="#1DB954" Width="15" Height="15" Stretch="Uniform" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="Spotify" Foreground="#FFFFFF" FontSize="11.5" FontWeight="SemiBold"
+                                                               Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Border>
+
+                                            <!-- YouTube Button -->
+                                            <Border x:Name="LaunchYouTubeBtn" Width="98" Height="36" CornerRadius="10"
+                                                    Background="#1CFF0000" BorderThickness="0"
+                                                    Cursor="Hand" MouseLeftButtonDown="LaunchYouTube_Click"
+                                                    MouseEnter="LauncherBtn_MouseEnter" MouseLeave="LauncherBtn_MouseLeave"
+                                                    RenderTransformOrigin="0.5,0.5" ToolTip="Open YouTube">
+                                                <Border.RenderTransform>
+                                                    <ScaleTransform ScaleX="1.0" ScaleY="1.0"/>
+                                                </Border.RenderTransform>
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                    <Path Data="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17 M10 15l5-3-5-3v6z"
+                                                          Fill="#FF0000" Width="16" Height="16" Stretch="Uniform" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="YouTube" Foreground="#FFFFFF" FontSize="11.5" FontWeight="SemiBold"
+                                                               Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Border>
+
+                                            <!-- Apple Music Button (Auto-detected) -->
+                                            <Border x:Name="LaunchAppleMusicBtn" Width="98" Height="36" CornerRadius="10"
+                                                    Background="#1CFA243C" BorderThickness="0"
+                                                    Margin="8,0,0,0" Cursor="Hand" MouseLeftButtonDown="LaunchAppleMusic_Click"
+                                                    MouseEnter="LauncherBtn_MouseEnter" MouseLeave="LauncherBtn_MouseLeave"
+                                                    RenderTransformOrigin="0.5,0.5" Visibility="Collapsed" ToolTip="Open Apple Music">
+                                                <Border.RenderTransform>
+                                                    <ScaleTransform ScaleX="1.0" ScaleY="1.0"/>
+                                                </Border.RenderTransform>
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                    <Path Data="M9 18V5l12-2v13 M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M18 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"
+                                                          Stroke="#FA243C" StrokeThickness="2" Width="14" Height="14" Stretch="Uniform" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="Apple Music" Foreground="#FFFFFF" FontSize="11.5" FontWeight="SemiBold"
+                                                               Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </StackPanel>
+                                    </Grid>
+                                </Grid>
+                            </Grid>
+
+                            <!-- Column 2: Apple iOS Control Center Dual Vertical Capsules (Brightness & Volume) -->
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Top" Margin="0,1,12,0">
+                                <!-- 1. Brightness Capsule -->
+                                <Border x:Name="PlayerBrightnessCapsule"
+                                        Width="25" Height="90" CornerRadius="12.5"
+                                        Background="#1A1A20" BorderBrush="#2A2A34" BorderThickness="0.8"
+                                        Margin="0,0,6,0" VerticalAlignment="Top"
+                                        Cursor="Hand" ClipToBounds="True"
+                                        MouseLeftButtonDown="PlayerBrightness_MouseLeftButtonDown"
+                                        MouseMove="PlayerBrightness_MouseMove"
+                                        MouseLeftButtonUp="PlayerBrightness_MouseLeftButtonUp"
+                                        MouseWheel="PlayerBrightness_MouseWheel"
+                                        ToolTip="Adjust Brightness (Scroll/Drag)">
+                                    <Grid>
+                                        <!-- Vertical Brightness Level Fill (fills from bottom to top) -->
+                                        <Border x:Name="PlayerBrightnessFill" Background="#E6E6EC"
+                                                CornerRadius="12.5" VerticalAlignment="Bottom"
+                                                HorizontalAlignment="Stretch" Height="65"/>
+
+                                        <!-- Top: Percentage Text (e.g. 80%) -->
+                                        <TextBlock x:Name="PlayerBrightnessPercentText" Text="80%"
+                                                   Foreground="#8A8A96" FontSize="8" FontWeight="Bold"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Top"
+                                                   Margin="0,6,0,0" IsHitTestVisible="False"/>
+
+                                        <!-- Bottom: Sun Icon -->
+                                        <Path x:Name="PlayerBrightnessIcon"
+                                              Data="M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z M12 2v2 M12 20v2 M4.93 4.93l1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M6.34 17.66l-1.41 1.41 M19.07 4.93l-1.41 1.41"
+                                              Stroke="#16161A" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                              Width="11" Height="11" Stretch="Uniform"
+                                              HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                                              Margin="0,0,0,7" IsHitTestVisible="False"/>
+                                    </Grid>
+                                </Border>
+
+                                <!-- 2. Volume Capsule -->
+                                <Border x:Name="PlayerVolumeCapsule"
+                                        Width="25" Height="90" CornerRadius="12.5"
+                                        Background="#1A1A20" BorderBrush="#2A2A34" BorderThickness="0.8"
+                                        VerticalAlignment="Top"
+                                        Cursor="Hand" ClipToBounds="True"
+                                        MouseLeftButtonDown="PlayerVolume_MouseLeftButtonDown"
+                                        MouseMove="PlayerVolume_MouseMove"
+                                        MouseLeftButtonUp="PlayerVolume_MouseLeftButtonUp"
+                                        MouseWheel="PlayerVolume_MouseWheel"
+                                        ToolTip="Adjust Volume (Scroll/Drag)">
+                                    <Grid>
+                                        <!-- Vertical Volume Level Fill (fills from bottom to top) -->
+                                        <Border x:Name="PlayerVolumeFill" Background="#E6E6EC"
+                                                CornerRadius="12.5" VerticalAlignment="Bottom"
+                                                HorizontalAlignment="Stretch" Height="45"/>
+
+                                        <!-- Top: Percentage Text (e.g. 50%) -->
+                                        <TextBlock x:Name="PlayerVolumePercentText" Text="50%"
+                                                   Foreground="#8A8A96" FontSize="8" FontWeight="Bold"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Top"
+                                                   Margin="0,6,0,0" IsHitTestVisible="False"/>
+
+                                        <!-- Bottom: Speaker Icon -->
+                                        <Path x:Name="PlayerVolumeIcon"
+                                              Data="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"
+                                              Fill="#16161A" Width="11" Height="11" Stretch="Uniform"
+                                              HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                                              Margin="0,0,0,8" IsHitTestVisible="False"/>
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- TAB: F1 RACING & CHAMPIONSHIP (Apple Clean Dual-View: Schedule & Standings) -->
+                        <Grid x:Name="F1TabView" Opacity="0" IsHitTestVisible="False" Visibility="Collapsed">
+                            <Grid.RenderTransform>
+                                <TranslateTransform x:Name="F1TabTransform" X="50"/>
+                            </Grid.RenderTransform>
+
+                            <!-- VIEW 1: WEEKEND SCHEDULE & SESSIONS (Spacious, Clean Apple Typography) -->
+                            <Grid x:Name="F1ProgramView" Margin="14,5,14,0" VerticalAlignment="Top" Opacity="1" IsHitTestVisible="True">
+                                <Grid.RenderTransform>
+                                    <TranslateTransform x:Name="F1ProgramTransform" X="0"/>
+                                </Grid.RenderTransform>
+
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Header: Flag Badge + Race Name + Circuit + Standings Button -->
+                                <DockPanel Grid.Row="0" Margin="0,0,0,4">
+                                    <Border Width="20" Height="20" CornerRadius="10" Background="#24242A" DockPanel.Dock="Left" Margin="0,0,8,0" VerticalAlignment="Center">
+                                        <Path Data="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z M4 22v-7"
+                                              Stroke="#FF453A" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                              Width="11" Height="11" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+
+                                    <!-- Right: Sleek Apple Pill Button to switch to Standings -->
+                                    <Button x:Name="F1ShowStandingsBtn" DockPanel.Dock="Right" HorizontalAlignment="Right"
+                                            Style="{StaticResource F1SubTabButtonStyle}" Click="F1ShowStandings_Click" ToolTip="View Drivers Championship Standings">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Path Data="M6 9H4.5a2.5 2.5 0 0 1 0-5H6 M18 9h1.5a2.5 2.5 0 0 0 0-5H18 M4 22h16 M10 14.66V17c0 .55-.45 1-1 1H7 M14 14.66V17c0 .55.45 1 1 1h2 M18 2H6v7a6 6 0 0 0 12 0V2z"
+                                                  Stroke="#FFD60A" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                                  Width="11" Height="11" Stretch="Uniform" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                            <TextBlock Text="Standings" Foreground="#FFFFFF" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+
+                                    <!-- Live Badge (if active) -->
+                                    <Border x:Name="F1LiveBadge" Background="#E80020" CornerRadius="4" Padding="5,1.5" DockPanel.Dock="Right" Margin="0,0,8,0" Visibility="Collapsed" VerticalAlignment="Center">
+                                        <TextBlock Text="LIVE" Foreground="#FFFFFF" FontSize="8.5" FontWeight="Bold"/>
+                                    </Border>
+
+                                    <!-- Race Name and Circuit in one line -->
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock x:Name="F1RaceNameText" Text="Formula 1 Grand Prix" Foreground="#FFFFFF" FontSize="14" FontWeight="Bold" TextTrimming="CharacterEllipsis" MaxWidth="190"/>
+                                        <TextBlock Text=" • " Foreground="#555560" FontSize="12" Margin="4,0" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="F1CircuitText" Text="Grand Prix" Foreground="#8E8E96" FontSize="11.5" FontWeight="Medium" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="120"/>
+                                    </StackPanel>
+                                </DockPanel>
+
+                                <!-- Row 1: Apple Day / Session Tabs (Clean, Floating Borderless Capsule Buttons) -->
+                                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="28,2,0,6">
+                                    <Button x:Name="F1DayYestBtn" Style="{StaticResource F1DayTabButtonStyle}" Click="F1DayYest_Click">
+                                        <TextBlock x:Name="F1DayYestText" Text="🏁 Yesterday" Foreground="#8E8E96" FontSize="10.5" FontWeight="SemiBold"/>
+                                    </Button>
+                                    <Button x:Name="F1DayTodayBtn" Style="{StaticResource F1DayTabButtonStyle}" Click="F1DayToday_Click" Background="#28FFFFFF" Margin="6,0,0,0">
+                                        <TextBlock x:Name="F1DayTodayText" Text="⏱️ Today" Foreground="#FFFFFF" FontSize="10.5" FontWeight="Bold"/>
+                                    </Button>
+                                    <Button x:Name="F1DayRaceBtn" Style="{StaticResource F1DayTabButtonStyle}" Click="F1DayRace_Click" Margin="6,0,0,0">
+                                        <TextBlock x:Name="F1DayRaceText" Text="🏆 Race" Foreground="#8E8E96" FontSize="10.5" FontWeight="SemiBold"/>
+                                    </Button>
+                                </StackPanel>
+
+                                <!-- Row 2: Clean, Borderless Session & Results Area (Animated from Top/Bottom) -->
+                                <Grid Grid.Row="2" x:Name="F1SessionCard" Margin="28,2,0,0">
+                                    <Grid.RenderTransform>
+                                        <TranslateTransform x:Name="F1SessionCardTransform" Y="0"/>
+                                    </Grid.RenderTransform>
+
+                                    <!-- MODE A: SINGLE SESSION CARD (For Bugün or Yarış - No Outer Box Border) -->
+                                    <Grid x:Name="F1UpcomingSessionView" Visibility="Visible">
+                                        <DockPanel>
+                                            <!-- Left: Big Session Title & Subtitle -->
+                                            <StackPanel VerticalAlignment="Center" DockPanel.Dock="Left">
+                                                <TextBlock x:Name="F1CardSessionTitle" Text="Qualifying" Foreground="#FFFFFF" FontSize="15" FontWeight="Bold" TextTrimming="CharacterEllipsis" MaxWidth="220"/>
+                                                <TextBlock x:Name="F1CardSessionSub" Text="Today • 21:00 (Track Time)" Foreground="#9E9EA8" FontSize="11" FontWeight="Medium" Margin="0,3,0,0" TextTrimming="CharacterEllipsis" MaxWidth="220"/>
+                                            </StackPanel>
+
+                                            <!-- Right: Status / Countdown Text (No background box, pure orange text as requested) -->
+                                            <Border x:Name="F1CardBadgeBorder" DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                    Background="Transparent" Padding="0">
+                                                <TextBlock x:Name="F1CardStatusText" Text="04H 12M LEFT" Foreground="#FF9F0A" FontSize="12.5" FontWeight="Bold"/>
+                                            </Border>
+
+                                            <!-- Button to switch to Results if available on Bugün -->
+                                            <Button x:Name="F1SwitchToResultsBtn" DockPanel.Dock="Right" HorizontalAlignment="Right"
+                                                    Style="{StaticResource F1SubTabButtonStyle}" Click="F1SwitchToResults_Click" Margin="0,0,10,0" ToolTip="Show Session Results" Visibility="Collapsed">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="📊" FontSize="9" Margin="0,0,3,0" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="Results" Foreground="#0A84FF" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Button>
+                                        </DockPanel>
+                                    </Grid>
+
+                                    <!-- MODE B: SESSION RESULTS TABLE (For Antrenman Turları Sonuçları - Clean Floating Rows) -->
+                                    <Grid x:Name="F1ResultsSessionView" Visibility="Collapsed">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+
+                                        <!-- Header: Session Title + Completed/Live Pill Badge + Toggle All Button + Switch to Countdown Button -->
+                                        <DockPanel Grid.Row="0" Margin="0,0,0,5">
+                                            <TextBlock x:Name="F1ResultsTitleText" Text="Practice 2 (FP2) Results" Foreground="#E5E5EA" FontSize="12.5" FontWeight="Bold" VerticalAlignment="Center"/>
+
+                                            <Border x:Name="F1ResultsBadgeBorder" HorizontalAlignment="Right" DockPanel.Dock="Right" CornerRadius="6" Background="#2230D158" Padding="7,2" VerticalAlignment="Center">
+                                                <TextBlock x:Name="F1ResultsBadgeText" Text="✓ FINISHED" Foreground="#30D158" FontSize="9.5" FontWeight="Bold"/>
+                                            </Border>
+
+                                            <!-- Toggle All Practice Results Button -->
+                                            <Button x:Name="F1ToggleAllPracticeBtn" DockPanel.Dock="Right" HorizontalAlignment="Right"
+                                                    Style="{StaticResource F1SubTabButtonStyle}" Click="F1ToggleAllPractice_Click" Margin="0,0,6,0" ToolTip="View All Results">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock x:Name="F1ToggleAllPracticeIcon" Text="📑" FontSize="9" Margin="0,0,3,0" VerticalAlignment="Center"/>
+                                                    <TextBlock x:Name="F1ToggleAllPracticeText" Text="View All" Foreground="#0A84FF" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Button>
+
+                                            <!-- Switch to Countdown Button (When on Bugün with an upcoming session) -->
+                                            <Button x:Name="F1SwitchToCountdownBtn" DockPanel.Dock="Right" HorizontalAlignment="Right"
+                                                    Style="{StaticResource F1SubTabButtonStyle}" Click="F1SwitchToCountdown_Click" Margin="0,0,6,0" ToolTip="Show Next Session Countdown" Visibility="Collapsed">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="⏱️" FontSize="9" Margin="0,0,3,0" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="Countdown" Foreground="#FF9F0A" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Button>
+                                        </DockPanel>
+
+                                        <!-- Summary Practice Mode (Top 3) -->
+                                        <StackPanel x:Name="F1PracticeTop3View" Grid.Row="1">
+                                            <!-- P1 Row -->
+                                            <DockPanel Margin="0,1.5">
+                                                <Border Width="16" Height="16" CornerRadius="4" Background="#382F00" DockPanel.Dock="Left" Margin="0,0,7,0">
+                                                    <TextBlock Text="1" Foreground="#FFD60A" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                                <Border x:Name="F1Res1Bar" Width="3" Height="14" CornerRadius="1.5" Background="#00D7B6" DockPanel.Dock="Left" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="F1Res1Code" Text="ANT" Foreground="#FFFFFF" FontSize="11" FontWeight="Bold" DockPanel.Dock="Left" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="F1Res1Name" Text="Andrea Kimi Antonelli" Foreground="#D1D1D8" FontSize="11" FontWeight="Medium" DockPanel.Dock="Left" Margin="7,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="150"/>
+                                                <TextBlock x:Name="F1Res1Team" Text="Mercedes" Foreground="#8E8E96" FontSize="10" DockPanel.Dock="Left" Margin="7,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="100"/>
+                                                <TextBlock Text="P1" Foreground="#FFD60A" FontSize="11" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                            </DockPanel>
+
+                                            <!-- P2 Row -->
+                                            <DockPanel Margin="0,1.5">
+                                                <Border Width="16" Height="16" CornerRadius="4" Background="#26262C" DockPanel.Dock="Left" Margin="0,0,7,0">
+                                                    <TextBlock Text="2" Foreground="#E5E5EA" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                                <Border x:Name="F1Res2Bar" Width="3" Height="14" CornerRadius="1.5" Background="#F47600" DockPanel.Dock="Left" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="F1Res2Code" Text="NOR" Foreground="#FFFFFF" FontSize="11" FontWeight="Bold" DockPanel.Dock="Left" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="F1Res2Name" Text="Lando Norris" Foreground="#D1D1D8" FontSize="11" FontWeight="Medium" DockPanel.Dock="Left" Margin="7,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="150"/>
+                                                <TextBlock x:Name="F1Res2Team" Text="McLaren" Foreground="#8E8E96" FontSize="10" DockPanel.Dock="Left" Margin="7,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="100"/>
+                                                <TextBlock Text="P2" Foreground="#E5E5EA" FontSize="11" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                            </DockPanel>
+
+                                            <!-- P3 Row -->
+                                            <DockPanel Margin="0,1.5">
+                                                <Border Width="16" Height="16" CornerRadius="4" Background="#302012" DockPanel.Dock="Left" Margin="0,0,7,0">
+                                                    <TextBlock Text="3" Foreground="#FF9F0A" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                                <Border x:Name="F1Res3Bar" Width="3" Height="14" CornerRadius="1.5" Background="#3671C6" DockPanel.Dock="Left" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="F1Res3Code" Text="VER" Foreground="#FFFFFF" FontSize="11" FontWeight="Bold" DockPanel.Dock="Left" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="F1Res3Name" Text="Max Verstappen" Foreground="#D1D1D8" FontSize="11" FontWeight="Medium" DockPanel.Dock="Left" Margin="7,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="150"/>
+                                                <TextBlock x:Name="F1Res3Team" Text="Red Bull Racing" Foreground="#8E8E96" FontSize="10" DockPanel.Dock="Left" Margin="7,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="100"/>
+                                                <TextBlock Text="P3" Foreground="#FF9F0A" FontSize="11" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                            </DockPanel>
+                                        </StackPanel>
+
+                                        <!-- Full Practice List Mode (Scrollable Apple List) -->
+                                        <Grid x:Name="F1PracticeFullView" Grid.Row="1" Visibility="Collapsed">
+                                            <ScrollViewer Height="190" Style="{StaticResource AppleScrollViewerStyle}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                                <StackPanel x:Name="F1FullPracticeList" Margin="2,0,6,4"/>
+                                            </ScrollViewer>
+                                        </Grid>
+                                    </Grid>
+                                </Grid>
+                            </Grid>
+
+                            <!-- VIEW 2: DRIVERS CHAMPIONSHIP STANDINGS (Spacious, Detailed Rows) -->
+                            <Grid x:Name="F1StandingsView" Margin="14,5,14,0" VerticalAlignment="Top" Opacity="0" IsHitTestVisible="False">
+                                <Grid.RenderTransform>
+                                    <TranslateTransform x:Name="F1StandingsTransform" X="25"/>
+                                </Grid.RenderTransform>
+
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Standings Header -->
+                                <DockPanel Grid.Row="0" Margin="0,0,0,6">
+                                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                                        <Border Width="20" Height="20" CornerRadius="10" Background="#382F00" Margin="0,0,7,0" VerticalAlignment="Center">
+                                            <Path Data="M6 9H4.5a2.5 2.5 0 0 1 0-5H6 M18 9h1.5a2.5 2.5 0 0 0 0-5H18 M4 22h16 M10 14.66V17c0 .55-.45 1-1 1H7 M14 14.66V17c0 .55.45 1 1 1h2 M18 2H6v7a6 6 0 0 0 12 0V2z"
+                                                  Stroke="#FFD60A" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                                  Width="11" Height="11" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <TextBlock Text="Drivers Championship" Foreground="#FFFFFF" FontSize="13.5" FontWeight="Bold" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="F1StandingsSubtitleText" Text=" • Season Leaders" Foreground="#7E7E86" FontSize="11" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+
+                                    <!-- Back to Schedule Button -->
+                                    <Button x:Name="F1ShowProgramBtn" DockPanel.Dock="Right" HorizontalAlignment="Right"
+                                            Style="{StaticResource F1SubTabButtonStyle}" Click="F1ShowProgram_Click" ToolTip="Back to Weekend Schedule">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Path Data="M19 12H5m7 7l-7-7 7-7" Stroke="#AAAAAA" StrokeThickness="2"
+                                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                                  Width="9" Height="9" Stretch="Uniform" Margin="0,0,4,0" VerticalAlignment="Center"/>
+                                            <TextBlock Text="Schedule" Foreground="#FFFFFF" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+
+                                    <!-- Toggle All Standings Button -->
+                                    <Button x:Name="F1ToggleAllStandingsBtn" DockPanel.Dock="Right" HorizontalAlignment="Right"
+                                            Style="{StaticResource F1SubTabButtonStyle}" Click="F1ToggleAllStandings_Click" Margin="0,0,6,0" ToolTip="View Full Driver Standings">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock x:Name="F1ToggleAllStandingsIcon" Text="📑" FontSize="9" Margin="0,0,3,0" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="F1ToggleAllStandingsText" Text="View All" Foreground="#0A84FF" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                </DockPanel>
+
+                                <!-- 3 Driver Rows with Full Names & Teams -->
+                                <StackPanel x:Name="F1StandingsTop3View" Grid.Row="1" Margin="4,0,4,0" Visibility="Visible">
+                                    <!-- P1 Row -->
+                                    <DockPanel Margin="0,2">
+                                        <Border Width="16" Height="16" CornerRadius="4" Background="#382F00" DockPanel.Dock="Left" Margin="0,0,8,0">
+                                            <TextBlock Text="1" Foreground="#FFD60A" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <Border x:Name="F1Driver1TeamBar" Width="3.5" Height="16" CornerRadius="1.5" Background="#00D2BE" DockPanel.Dock="Left" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="F1Driver1Code" Text="ANT" Foreground="#FFFFFF" FontSize="12" FontWeight="Bold" DockPanel.Dock="Left" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="F1Driver1Name" Text="Andrea Kimi Antonelli" Foreground="#D1D1D8" FontSize="11.5" FontWeight="Medium" DockPanel.Dock="Left" Margin="8,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="170"/>
+                                        <TextBlock x:Name="F1Driver1Team" Text="Mercedes" Foreground="#7E7E86" FontSize="10.5" DockPanel.Dock="Left" Margin="8,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="110"/>
+                                        <TextBlock x:Name="F1Driver1Pts" Text="380 P" Foreground="#FFFFFF" FontSize="12" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    </DockPanel>
+
+                                    <!-- P2 Row -->
+                                    <DockPanel Margin="0,2">
+                                        <Border Width="16" Height="16" CornerRadius="4" Background="#26262C" DockPanel.Dock="Left" Margin="0,0,8,0">
+                                            <TextBlock Text="2" Foreground="#E5E5EA" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <Border x:Name="F1Driver2TeamBar" Width="3.5" Height="16" CornerRadius="1.5" Background="#3671C6" DockPanel.Dock="Left" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="F1Driver2Code" Text="VER" Foreground="#FFFFFF" FontSize="12" FontWeight="Bold" DockPanel.Dock="Left" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="F1Driver2Name" Text="Max Verstappen" Foreground="#D1D1D8" FontSize="11.5" FontWeight="Medium" DockPanel.Dock="Left" Margin="8,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="170"/>
+                                        <TextBlock x:Name="F1Driver2Team" Text="Red Bull Racing" Foreground="#7E7E86" FontSize="10.5" DockPanel.Dock="Left" Margin="8,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="110"/>
+                                        <TextBlock x:Name="F1Driver2Pts" Text="261 P" Foreground="#FFFFFF" FontSize="12" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    </DockPanel>
+
+                                    <!-- P3 Row -->
+                                    <DockPanel Margin="0,2">
+                                        <Border Width="16" Height="16" CornerRadius="4" Background="#302012" DockPanel.Dock="Left" Margin="0,0,8,0">
+                                            <TextBlock Text="3" Foreground="#FF9F0A" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <Border x:Name="F1Driver3TeamBar" Width="3.5" Height="16" CornerRadius="1.5" Background="#E80020" DockPanel.Dock="Left" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="F1Driver3Code" Text="HAM" Foreground="#FFFFFF" FontSize="12" FontWeight="Bold" DockPanel.Dock="Left" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="F1Driver3Name" Text="Lewis Hamilton" Foreground="#D1D1D8" FontSize="11.5" FontWeight="Medium" DockPanel.Dock="Left" Margin="8,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="170"/>
+                                        <TextBlock x:Name="F1Driver3Team" Text="Ferrari" Foreground="#7E7E86" FontSize="10.5" DockPanel.Dock="Left" Margin="8,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="110"/>
+                                        <TextBlock x:Name="F1Driver3Pts" Text="259 P" Foreground="#FFFFFF" FontSize="12" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    </DockPanel>
+
+                                    <!-- Quick Bottom Pill to Expand Full Standings -->
+                                    <Button Click="F1ToggleAllStandings_Click" HorizontalAlignment="Center" Margin="0,6,0,0"
+                                            Style="{StaticResource F1DayTabButtonStyle}" Background="#140A84FF">
+                                        <TextBlock Text="📑 View Full Standings (24 Drivers) ▾" Foreground="#0A84FF" FontSize="10.5" FontWeight="SemiBold"/>
+                                    </Button>
+                                </StackPanel>
+
+                                <!-- Full Standings List Mode (Scrollable Apple List) -->
+                                <Grid x:Name="F1StandingsFullView" Grid.Row="1" Margin="2,0,2,0" Visibility="Collapsed">
+                                    <ScrollViewer Height="190" Style="{StaticResource AppleScrollViewerStyle}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                        <StackPanel x:Name="F1FullStandingsList" Margin="2,0,6,4"/>
+                                    </ScrollViewer>
+                                </Grid>
+                            </Grid>
+                        </Grid>
+
+                        <!-- TAB 2: APPLE WEATHER WIDGET -->
+                        <Grid x:Name="WeatherTabView" Opacity="0" IsHitTestVisible="False">
+                            <Grid.RenderTransform>
+                                <TranslateTransform x:Name="WeatherTabTransform" X="50"/>
+                            </Grid.RenderTransform>
+
+                            <Grid Margin="14,5,16,0" VerticalAlignment="Top" Cursor="Hand" MouseLeftButtonDown="RefreshWeather_Click" ToolTip="Click to refresh">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="130"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Left: Temperature, Condition, City -->
+                                <StackPanel Grid.Column="0" VerticalAlignment="Top" Margin="0,2,0,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock x:Name="WeatherTempText" Text="18°" Foreground="#FFFFFF" FontSize="36" FontWeight="Bold" Margin="0,-4,0,0"/>
+                                        <Path x:Name="WeatherConditionIcon" Margin="8,4,0,0" VerticalAlignment="Top"
+                                              Data="M12 2v2 M4.93 4.93l1.41 1.41 M20 12h2 M19.07 4.93l-1.41 1.41 M15.947 12.65a4 4 0 0 0-5.925-4.128 M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"
+                                              Stroke="#FFD60A" StrokeThickness="2.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                              Width="20" Height="20" Stretch="Uniform"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="WeatherConditionText" Text="Partly Cloudy" Foreground="#D0D0DC" FontSize="12.5" FontWeight="SemiBold" Margin="2,0,0,0"/>
+                                    <StackPanel Orientation="Horizontal" Margin="2,3,0,0">
+                                        <TextBlock Text="📍" FontSize="9" VerticalAlignment="Center" Margin="0,0,3,0"/>
+                                        <TextBlock x:Name="WeatherCityText" Text="Istanbul" Foreground="#8A8A96" FontSize="11" FontWeight="Normal" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <!-- Right: Apple Weather Detail Cards Grid (3 cards, flat background, no borders) -->
+                                <Grid Grid.Column="1" VerticalAlignment="Top" Margin="0,4,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Card 1: Feels Like -->
+                                    <Border Grid.Column="0" Background="#18181A" CornerRadius="10" Padding="6,8" Margin="0,0,3,0">
+                                        <StackPanel HorizontalAlignment="Center">
+                                            <TextBlock Text="FEELS LIKE" Foreground="#8E8E93" FontSize="8.5" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                            <TextBlock x:Name="WeatherFeelsText" Text="18°" Foreground="#FFFFFF" FontSize="13.5" FontWeight="Bold" Margin="0,3,0,0" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Card 2: Humidity -->
+                                    <Border Grid.Column="1" Background="#18181A" CornerRadius="10" Padding="6,8" Margin="3,0,3,0">
+                                        <StackPanel HorizontalAlignment="Center">
+                                            <TextBlock Text="HUMIDITY" Foreground="#8E8E93" FontSize="8.5" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                            <TextBlock x:Name="WeatherHumidityText" Text="63%" Foreground="#FFFFFF" FontSize="13.5" FontWeight="Bold" Margin="0,3,0,0" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Card 3: Wind -->
+                                    <Border Grid.Column="2" Background="#18181A" CornerRadius="10" Padding="6,8" Margin="3,0,0,0">
+                                        <StackPanel HorizontalAlignment="Center">
+                                            <TextBlock Text="WIND" Foreground="#8E8E93" FontSize="8.5" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                            <TextBlock x:Name="WeatherWindText" Text="9 km/h" Foreground="#FFFFFF" FontSize="13.5" FontWeight="Bold" Margin="0,3,0,0" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </Grid>
+                        </Grid>
+
+                        <!-- TAB 3: APPLE SYSTEM HARDWARE MONITOR -->
+                        <Grid x:Name="SystemTabView" Opacity="0" IsHitTestVisible="False">
+                            <Grid.RenderTransform>
+                                <TranslateTransform x:Name="SystemTabTransform" X="50"/>
+                            </Grid.RenderTransform>
+
+                            <Grid Margin="14,5,16,0" VerticalAlignment="Top">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Card 1: CPU (lucide-cpu) -->
+                                <Border Grid.Column="0" Background="#18181A" CornerRadius="10" Padding="10,8" Margin="0,0,3,0">
+                                    <StackPanel>
+                                        <DockPanel>
+                                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                                                <Path Data="M12 20v2 M12 2v2 M17 20v2 M17 2v2 M2 12h2 M2 17h2 M2 7h2 M20 12h2 M20 17h2 M20 7h2 M7 20v2 M7 2v2 M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M9 8h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"
+                                                      Stroke="#30D158" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                                      Width="12" Height="12" Stretch="Uniform" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                                <TextBlock Text="CPU" Foreground="#8E8E93" FontSize="9" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                            <TextBlock x:Name="SystemCpuPercent" Text="12%" Foreground="#FFFFFF" FontSize="11" FontWeight="Bold" HorizontalAlignment="Right"/>
+                                        </DockPanel>
+                                        <Border Height="4" Background="#26262E" CornerRadius="2" Margin="0,8,0,4" ClipToBounds="True">
+                                            <Border x:Name="SystemCpuBar" Background="#30D158" CornerRadius="2" HorizontalAlignment="Left" Width="25"/>
+                                        </Border>
+                                        <TextBlock Text="CPU Load" Foreground="#7A7A82" FontSize="8.5" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Card 2: RAM (lucide-memory-stick) -->
+                                <Border Grid.Column="1" Background="#18181A" CornerRadius="10" Padding="10,8" Margin="3,0,3,0">
+                                    <StackPanel>
+                                        <DockPanel>
+                                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                                                <Path Data="M12 12v-2 M12 18v-2 M16 12v-2 M16 18v-2 M2 11h1.5 M20 18v-2 M20.5 11H22 M4 18v-2 M8 12v-2 M8 18v-2 M4 6h16a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"
+                                                      Stroke="#0A84FF" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                                      Width="12" Height="12" Stretch="Uniform" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                                <TextBlock Text="RAM" Foreground="#8E8E93" FontSize="9" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                            <TextBlock x:Name="SystemRamPercent" Text="55%" Foreground="#FFFFFF" FontSize="11" FontWeight="Bold" HorizontalAlignment="Right"/>
+                                        </DockPanel>
+                                        <Border Height="4" Background="#26262E" CornerRadius="2" Margin="0,8,0,4" ClipToBounds="True">
+                                            <Border x:Name="SystemRamBar" Background="#0A84FF" CornerRadius="2" HorizontalAlignment="Left" Width="45"/>
+                                        </Border>
+                                        <TextBlock x:Name="SystemRamUsageText" Text="8.8 / 16.0 GB" Foreground="#7A7A82" FontSize="8.5" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Card 3: DISK C: (lucide-hard-drive) -->
+                                <Border Grid.Column="2" Background="#18181A" CornerRadius="10" Padding="10,8" Margin="3,0,0,0">
+                                    <StackPanel>
+                                        <DockPanel>
+                                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                                                <Path Data="M10 16h.01 M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z M21.946 12.013H2.054 M6 16h.01"
+                                                      Stroke="#FF9F0A" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                                      Width="12" Height="12" Stretch="Uniform" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                                <TextBlock Text="Disk (C:)" Foreground="#8E8E93" FontSize="9" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                            <TextBlock x:Name="SystemDiskPercent" Text="45%" Foreground="#FFFFFF" FontSize="11" FontWeight="Bold" HorizontalAlignment="Right"/>
+                                        </DockPanel>
+                                        <Border Height="4" Background="#26262E" CornerRadius="2" Margin="0,8,0,4" ClipToBounds="True">
+                                            <Border x:Name="SystemDiskBar" Background="#FF9F0A" CornerRadius="2" HorizontalAlignment="Left" Width="40"/>
+                                        </Border>
+                                        <TextBlock x:Name="SystemDiskFreeText" Text="142 GB Free" Foreground="#7A7A82" FontSize="8.5" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Grid>
+
+                        <!-- TAB 4: ANTIGRAVITY AI PLATFORM (Clean Apple Layout: No Icons, Soft Blur Agent Indicator, Model Bars & %) -->
+                        <Grid x:Name="AgyTabView" Opacity="0" IsHitTestVisible="False">
+                            <Grid.RenderTransform>
+                                <TranslateTransform x:Name="AgyTabTransform" X="50"/>
+                            </Grid.RenderTransform>
+
+                            <Grid Margin="16,5,16,0" VerticalAlignment="Top">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Top Header: Sol Üstte Sadece "Antigravity", Sağında Blur Efektiyle Gelen Ajan Çalışıyor Göstergesi -->
+                                <DockPanel Grid.Row="0" Margin="0,0,0,8">
+                                    <TextBlock Text="Antigravity" Foreground="#FFFFFF" FontSize="13.5" FontWeight="Bold" VerticalAlignment="Center" DockPanel.Dock="Left"/>
+
+                                    <Grid HorizontalAlignment="Right" VerticalAlignment="Center">
+                                        <TextBlock x:Name="AgyAgentWorkingText" Text="Gemini 4 Argon • Agent Working..."
+                                                   Foreground="#BF5AF2" FontSize="11" FontWeight="SemiBold"
+                                                   VerticalAlignment="Center">
+                                            <TextBlock.Effect>
+                                                <BlurEffect x:Name="AgyAgentBlur" Radius="0" RenderingBias="Performance"/>
+                                            </TextBlock.Effect>
+                                        </TextBlock>
+                                    </Grid>
+                                </DockPanel>
+
+                                <!-- Middle: Ortada Modeller, Barlar ve Yüzdelikler -->
+                                <StackPanel Grid.Row="1">
+                                    <!-- Model 1: Gemini 4 Argon -->
+                                    <Grid Margin="0,2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="98"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="40"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Gemini 4 Argon" Foreground="#E5E5EA" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        <Border Grid.Column="1" Height="4" Background="#222228" CornerRadius="2" Margin="8,0" ClipToBounds="True" VerticalAlignment="Center">
+                                            <Border CornerRadius="2" Background="#0A84FF" RenderTransformOrigin="0,0.5">
+                                                <Border.RenderTransform>
+                                                    <ScaleTransform x:Name="AgyModel1Scale" ScaleX="0.88"/>
+                                                </Border.RenderTransform>
+                                            </Border>
+                                        </Border>
+                                        <TextBlock x:Name="AgyQuota1PercentText" Grid.Column="2" Text="%88" Foreground="#0A84FF" FontSize="11" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    </Grid>
+
+                                    <!-- Model 2: Claude Sonnet -->
+                                    <Grid Margin="0,2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="98"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="40"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Claude Sonnet" Foreground="#E5E5EA" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        <Border Grid.Column="1" Height="4" Background="#222228" CornerRadius="2" Margin="8,0" ClipToBounds="True" VerticalAlignment="Center">
+                                            <Border CornerRadius="2" Background="#BF5AF2" RenderTransformOrigin="0,0.5">
+                                                <Border.RenderTransform>
+                                                    <ScaleTransform x:Name="AgyModel2Scale" ScaleX="0.74"/>
+                                                </Border.RenderTransform>
+                                            </Border>
+                                        </Border>
+                                        <TextBlock x:Name="AgyQuota2PercentText" Grid.Column="2" Text="%74" Foreground="#BF5AF2" FontSize="11" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    </Grid>
+
+                                    <!-- Model 3: Gemini Flash -->
+                                    <Grid Margin="0,2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="98"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="40"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Gemini Flash" Foreground="#E5E5EA" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        <Border Grid.Column="1" Height="4" Background="#222228" CornerRadius="2" Margin="8,0" ClipToBounds="True" VerticalAlignment="Center">
+                                            <Border CornerRadius="2" Background="#30D158" RenderTransformOrigin="0,0.5">
+                                                <Border.RenderTransform>
+                                                    <ScaleTransform x:Name="AgyModel3Scale" ScaleX="0.96"/>
+                                                </Border.RenderTransform>
+                                            </Border>
+                                        </Border>
+                                        <TextBlock x:Name="AgyQuota3PercentText" Grid.Column="2" Text="%96" Foreground="#30D158" FontSize="11" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+
+                        <!-- TAB 5: ZAMANLAYICI & KRONOMETRE (Apple Stopwatch & Timer) -->
+                        <Grid x:Name="TimerTabView" Opacity="0" IsHitTestVisible="False">
+                            <Grid.RenderTransform>
+                                <TranslateTransform x:Name="TimerTabTransform" X="50"/>
+                            </Grid.RenderTransform>
+
+                            <Grid Margin="18,3,18,0" VerticalAlignment="Top">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/> <!-- Sub-Mode Selector -->
+                                    <RowDefinition Height="*"/>    <!-- Content Display -->
+                                </Grid.RowDefinitions>
+
+                                <!-- Sub-Mode Selector: Kronometre / Zamanlayıcı -->
+                                <Border Grid.Row="0" HorizontalAlignment="Center" Background="#16FFFFFF" CornerRadius="10" Padding="2" Margin="0,0,0,6">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button x:Name="TimerSubStopwatchBtn" Style="{StaticResource SegmentedTabButtonStyle}" Click="TimerSubStopwatch_Click" Background="#28FFFFFF" Padding="12,3">
+                                            <TextBlock x:Name="TimerSubStopwatchText" Text="Stopwatch" Foreground="#FFFFFF" FontSize="10.5" FontWeight="Bold"/>
+                                        </Button>
+                                        <Button x:Name="TimerSubCountdownBtn" Style="{StaticResource SegmentedTabButtonStyle}" Click="TimerSubCountdown_Click" Background="Transparent" Padding="12,3">
+                                            <TextBlock x:Name="TimerSubCountdownText" Text="Timer" Foreground="#7E7E86" FontSize="10.5" FontWeight="SemiBold"/>
+                                        </Button>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- SUB-VIEW 1: STOPWATCH -->
+                                <Grid x:Name="StopwatchView" Grid.Row="1" Visibility="Visible">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <!-- Stopwatch Big Digits (00:00.0) -->
+                                    <TextBlock x:Name="StopwatchDisplayText" Grid.Row="0" Text="00:00.0"
+                                               Foreground="#FFFFFF" FontSize="36" FontWeight="Light"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,4,0,10"/>
+
+                                    <!-- Action Buttons -->
+                                    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center">
+                                        <!-- Reset Button -->
+                                        <Button x:Name="StopwatchResetBtn" Click="StopwatchReset_Click" Style="{StaticResource SegmentedTabButtonStyle}"
+                                                Background="#242428" Width="82" Height="30" Margin="0,0,14,0">
+                                            <TextBlock Text="Reset" Foreground="#E5E5EA" FontSize="11" FontWeight="SemiBold"/>
+                                        </Button>
+
+                                        <!-- Start/Stop Button (Dynamic Green/Red Pill) -->
+                                        <Button x:Name="StopwatchStartBtn" Click="StopwatchStart_Click" Style="{StaticResource SegmentedTabButtonStyle}"
+                                                Background="#1E3824" BorderBrush="#30D158" BorderThickness="1"
+                                                Width="82" Height="30">
+                                            <TextBlock x:Name="StopwatchStartBtnText" Text="Start" Foreground="#30D158" FontSize="11" FontWeight="Bold"/>
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- SUB-VIEW 2: COUNTDOWN TIMER -->
+                                <Grid x:Name="CountdownView" Grid.Row="1" Visibility="Collapsed">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <!-- Quick Presets Row: 1m, 3m, 5m, 10m, 15m, 25m -->
+                                    <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                                        <Button Style="{StaticResource SegmentedTabButtonStyle}" Click="TimerPreset_Click" Tag="1" Background="#16FFFFFF" Padding="6,2" Margin="2,0">
+                                            <TextBlock Text="1m" Foreground="#C7C7CC" FontSize="9.5" FontWeight="SemiBold"/>
+                                        </Button>
+                                        <Button Style="{StaticResource SegmentedTabButtonStyle}" Click="TimerPreset_Click" Tag="3" Background="#16FFFFFF" Padding="6,2" Margin="2,0">
+                                            <TextBlock Text="3m" Foreground="#C7C7CC" FontSize="9.5" FontWeight="SemiBold"/>
+                                        </Button>
+                                        <Button Style="{StaticResource SegmentedTabButtonStyle}" Click="TimerPreset_Click" Tag="5" Background="#2AFFFFFF" Padding="6,2" Margin="2,0">
+                                            <TextBlock Text="5m" Foreground="#FFFFFF" FontSize="9.5" FontWeight="Bold"/>
+                                        </Button>
+                                        <Button Style="{StaticResource SegmentedTabButtonStyle}" Click="TimerPreset_Click" Tag="10" Background="#16FFFFFF" Padding="6,2" Margin="2,0">
+                                            <TextBlock Text="10m" Foreground="#C7C7CC" FontSize="9.5" FontWeight="SemiBold"/>
+                                        </Button>
+                                        <Button Style="{StaticResource SegmentedTabButtonStyle}" Click="TimerPreset_Click" Tag="15" Background="#16FFFFFF" Padding="6,2" Margin="2,0">
+                                            <TextBlock Text="15m" Foreground="#C7C7CC" FontSize="9.5" FontWeight="SemiBold"/>
+                                        </Button>
+                                        <Button Style="{StaticResource SegmentedTabButtonStyle}" Click="TimerPreset_Click" Tag="25" Background="#16FFFFFF" Padding="6,2" Margin="2,0">
+                                            <TextBlock Text="25m" Foreground="#FF9F0A" FontSize="9.5" FontWeight="Bold"/>
+                                        </Button>
+                                    </StackPanel>
+
+                                    <!-- Big Countdown Display + Progress Bar -->
+                                    <StackPanel Grid.Row="1" HorizontalAlignment="Center" Margin="0,0,0,6">
+                                        <TextBlock x:Name="CountdownDisplayText" Text="05:00"
+                                                   Foreground="#FFFFFF" FontSize="30" FontWeight="Light"
+                                                   HorizontalAlignment="Center"/>
+                                        <!-- Sleek Orange Progress Bar -->
+                                        <Border Width="160" Height="3.5" Background="#26262E" CornerRadius="1.75" Margin="0,3,0,0" ClipToBounds="True">
+                                            <Border x:Name="CountdownProgressBar" Background="#FF9F0A" CornerRadius="1.75" HorizontalAlignment="Left" Width="160"/>
+                                        </Border>
+                                    </StackPanel>
+
+                                    <!-- Controls -->
+                                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,2,0,0">
+                                        <Button x:Name="CountdownResetBtn" Click="CountdownReset_Click" Style="{StaticResource SegmentedTabButtonStyle}"
+                                                Background="#242428" Width="82" Height="30" Margin="0,0,14,0">
+                                            <TextBlock Text="Reset" Foreground="#E5E5EA" FontSize="11" FontWeight="SemiBold"/>
+                                        </Button>
+                                        <Button x:Name="CountdownStartBtn" Click="CountdownStart_Click" Style="{StaticResource SegmentedTabButtonStyle}"
+                                                Background="#3D2905" BorderBrush="#FF9F0A" BorderThickness="1"
+                                                Width="82" Height="30">
+                                            <TextBlock x:Name="CountdownStartBtnText" Text="Start" Foreground="#FF9F0A" FontSize="11" FontWeight="Bold"/>
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+                            </Grid>
+                        </Grid>
+
+                        <!-- TAB 6: TAKVİM (Apple Calendar 2-Column Widget) -->
+                        <Grid x:Name="CalendarTabView" Opacity="0" IsHitTestVisible="False">
+                            <Grid.RenderTransform>
+                                <TranslateTransform x:Name="CalendarTabTransform" X="50"/>
+                            </Grid.RenderTransform>
+
+                            <Grid Margin="18,4,18,0" VerticalAlignment="Top">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="130"/> <!-- Left: Big Day Info -->
+                                    <ColumnDefinition Width="1"/>   <!-- Subtle Divider -->
+                                    <ColumnDefinition Width="*"/>   <!-- Right: Monthly Grid -->
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Left Column: Day of week, huge day number, month/year -->
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="6,0,12,0">
+                                    <TextBlock x:Name="CalWeekdayText" Text="SATURDAY" Foreground="#FF453A" FontSize="11.5" FontWeight="Bold" Margin="0,0,0,2"/>
+                                    <TextBlock x:Name="CalDayNumberText" Text="8" Foreground="#FFFFFF" FontSize="52" FontWeight="Bold" LineHeight="52" Margin="0,-2,0,-4"/>
+                                    <TextBlock x:Name="CalMonthYearText" Text="November 2026" Foreground="#8E8E93" FontSize="12" FontWeight="SemiBold" Margin="0,3,0,7"/>
+                                    <Border Background="#1AFFFFFF" CornerRadius="8" Padding="7,3" HorizontalAlignment="Left">
+                                        <TextBlock Text="● Today" Foreground="#30D158" FontSize="9.5" FontWeight="SemiBold"/>
+                                    </Border>
+                                </StackPanel>
+
+                                <!-- Divider -->
+                                <Rectangle Grid.Column="1" Fill="#1EFFFFFF" VerticalAlignment="Stretch" Margin="0,4"/>
+
+                                <!-- Right Column: Compact Monthly Calendar Grid -->
+                                <StackPanel Grid.Column="2" VerticalAlignment="Top" Margin="14,0,4,0">
+                                    <!-- Month Header -->
+                                    <DockPanel Margin="0,0,0,6">
+                                        <TextBlock x:Name="CalMonthTitleText" Text="NOVEMBER 2026" Foreground="#FFFFFF" FontSize="12" FontWeight="Bold" DockPanel.Dock="Left"/>
+                                    </DockPanel>
+
+                                    <!-- Day of Week Headers -->
+                                    <UniformGrid Columns="7" Margin="0,0,0,4">
+                                        <TextBlock Text="Mo" Foreground="#8A8A96" FontSize="10.5" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="Tu" Foreground="#8A8A96" FontSize="10.5" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="We" Foreground="#8A8A96" FontSize="10.5" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="Th" Foreground="#8A8A96" FontSize="10.5" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="Fr" Foreground="#8A8A96" FontSize="10.5" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="Sa" Foreground="#8A8A96" FontSize="10.5" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="Su" Foreground="#8A8A96" FontSize="10.5" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                    </UniformGrid>
+
+                                    <!-- Dynamic 7-Column Days Grid -->
+                                    <UniformGrid x:Name="CalDaysGrid" Columns="7" Rows="6"/>
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+
+                        <!-- TAB 8: APPLE CLIPBOARD MANAGER WIDGET -->
+                        <Grid x:Name="ClipboardTabView" Opacity="0" IsHitTestVisible="False">
+                            <Grid.RenderTransform>
+                                <TranslateTransform x:Name="ClipboardTabTransform" X="50"/>
+                            </Grid.RenderTransform>
+
+                            <Grid Margin="18,3,18,0" VerticalAlignment="Top">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/> <!-- Header & Controls -->
+                                    <RowDefinition Height="*"/>    <!-- Scrollable Items List -->
+                                </Grid.RowDefinitions>
+
+                                <!-- Top Header: Title, Count Badge, Copied Feedback Toast, Clear Button -->
+                                <DockPanel Grid.Row="0" Margin="2,0,2,8">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" DockPanel.Dock="Left">
+                                        <Path Data="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2 M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"
+                                              Stroke="#0A84FF" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                              Width="12" Height="12" Stretch="Uniform" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Clipboard History" Foreground="#FFFFFF" FontSize="12.5" FontWeight="Bold" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                        <Border x:Name="ClipboardCountBadge" Background="#260A84FF" CornerRadius="8" Padding="6,1" Margin="6,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock x:Name="ClipboardCountText" Text="0" Foreground="#0A84FF" FontSize="9.5" FontWeight="Bold"/>
+                                        </Border>
+                                    </StackPanel>
+
+                                    <!-- In-Place Copied Feedback Toast -->
+                                    <Border x:Name="ClipboardCopiedToast" Background="#2830D158" CornerRadius="8" Padding="8,2" Margin="10,0,0,0"
+                                            VerticalAlignment="Center" HorizontalAlignment="Center" Opacity="0" IsHitTestVisible="False">
+                                        <TextBlock Text="✓ Copied!" Foreground="#30D158" FontSize="10" FontWeight="Bold"/>
+                                    </Border>
+
+                                    <!-- Clear All Button -->
+                                    <Button x:Name="ClipboardClearBtn" Click="ClipboardClear_Click" DockPanel.Dock="Right" HorizontalAlignment="Right"
+                                            Style="{StaticResource SegmentedTabButtonStyle}" Background="#16FFFFFF" Padding="8,2.5" ToolTip="Clear All Clipboard History">
+                                        <TextBlock Text="Clear" Foreground="#8E8E93" FontSize="10" FontWeight="SemiBold"/>
+                                    </Button>
+                                </DockPanel>
+
+                                <!-- Items Container -->
+                                <Grid Grid.Row="1">
+                                    <!-- Scrollable Items List (Height 190px) -->
+                                    <ScrollViewer x:Name="ClipboardScrollViewer" Height="190" Style="{StaticResource AppleScrollViewerStyle}"
+                                                  VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                        <StackPanel x:Name="ClipboardItemsPanel" Margin="0,0,4,4"/>
+                                    </ScrollViewer>
+
+                                    <!-- Empty State View (Shown when panel has 0 items) -->
+                                    <StackPanel x:Name="ClipboardEmptyState" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,40,0,0" Visibility="Collapsed">
+                                        <Path Data="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2 M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"
+                                              Stroke="#484852" StrokeThickness="1.5" Width="26" Height="26" Stretch="Uniform" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="Clipboard Empty" Foreground="#7E7E86" FontSize="11.5" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,7,0,2"/>
+                                        <TextBlock Text="Copied text and snippets will appear here" Foreground="#545460" FontSize="9.5" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                    </Grid>
+
+                    <!-- ROW 2: ISLAND SHELF TRAY (Ada Rafı - En Altta Sabit, Arka Plan Kutusuz Temiz Apple Görünümü) -->
+                    <Grid Grid.Row="2" x:Name="IslandShelfTray" Margin="14,10,14,0" Visibility="Collapsed">
+                        <Border Background="Transparent" BorderThickness="0" Padding="0,2,0,0">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Shelf Title & Counter & Actions -->
+                                <Grid Grid.Row="0" Margin="2,0,2,6">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
+                                        <Path Data="M19 11H5m14 0a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2m14 0V9a2 2 0 0 0-2-2M5 11V9a2 2 0 0 1 2-2m0 0V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2M7 7h10"
+                                              Stroke="#0A84FF" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                              Width="12" Height="12" Stretch="Uniform" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Island Shelf" Foreground="#FFFFFF" FontSize="11" FontWeight="Bold" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                        <Border Background="#250A84FF" CornerRadius="7" Padding="5,1" Margin="6,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock x:Name="ShelfCountBadge" Text="0" Foreground="#0A84FF" FontSize="9.5" FontWeight="Bold"/>
+                                        </Border>
+                                        <TextBlock Text="• Drag &amp; drop files" Foreground="#6E6E78" FontSize="10" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+
+                                    <!-- Actions: Snip (Screenshot) & Clear Buttons -->
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                        <Button Style="{StaticResource MiniGearButtonStyle}" Padding="6,2" Margin="0,0,4,0" Width="Auto"
+                                                Click="QuickScreenshot_Click" ToolTip="Capture Screenshot (Win+Shift+S)">
+                                            <StackPanel Orientation="Horizontal" Margin="4,0">
+                                                <Path Data="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"
+                                                      Stroke="#0A84FF" StrokeThickness="1.5" Width="10" Height="10" Stretch="Uniform" VerticalAlignment="Center"/>
+                                                <TextBlock Text="Snip" Foreground="#0A84FF" FontSize="10.5" FontWeight="SemiBold" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Button>
+
+                                        <Button HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                Style="{StaticResource MiniGearButtonStyle}" Padding="8,2" Margin="0,0,4,0" Width="Auto"
+                                                Click="ClearShelf_Click" ToolTip="Clear All">
+                                            <TextBlock Text="Clear" Foreground="#FF453A" FontSize="10.5" FontWeight="SemiBold" Margin="2,0"/>
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- Horizontal Scrollable Items -->
+                                <ScrollViewer Grid.Row="1" MinHeight="48" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled"
+                                              Style="{StaticResource AppleScrollViewerStyle}">
+                                    <StackPanel x:Name="ShelfItemsStack" Orientation="Horizontal" MinHeight="44"/>
+                                </ScrollViewer>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Grid>
+
+                <!-- PAGE 2: IN-NOTCH SETTINGS VIEW -->
+                <Grid x:Name="SettingsPageView" Opacity="0" IsHitTestVisible="False" Visibility="Collapsed">
+                    <Grid.RenderTransform>
+                        <TranslateTransform x:Name="SettingsPageTransform" X="40"/>
+                    </Grid.RenderTransform>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+
+                    <!-- Header: Back Button, Title, Close Button -->
+                    <DockPanel Grid.Row="0" Margin="14,0,16,12">
+                        <Button x:Name="BackButton" DockPanel.Dock="Left"
+                                Style="{StaticResource MiniGearButtonStyle}"
+                                Click="CloseSettings_Click" ToolTip="Back">
+                            <Path Data="M19 12H5m7 7l-7-7 7-7" Stroke="#AAAAAA" StrokeThickness="2"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  Width="12" Height="12" Stretch="Uniform"/>
+                        </Button>
+
+                        <TextBlock Text="Settings" Foreground="#FFFFFF" FontSize="13" FontWeight="Bold"
+                                   VerticalAlignment="Center" Margin="8,0,0,0"/>
+
+                        <Button DockPanel.Dock="Right" HorizontalAlignment="Right"
+                                Style="{StaticResource MiniGearButtonStyle}"
+                                Click="ExitApp_Click" ToolTip="Exit Dynamic Island">
+                            <Path Data="M18 6L6 18M6 6l12 12" Stroke="#FF453A" StrokeThickness="2"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  Width="11" Height="11" Stretch="Uniform"/>
+                        </Button>
+                    </DockPanel>
+
+                    <!-- Settings Scroll Area (Airy, Generous Height with Custom Background Themes) -->
+                    <ScrollViewer Grid.Row="1" Height="440" Style="{StaticResource AppleScrollViewerStyle}"
+                                  VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                  Margin="16,0,16,10">
+                        <StackPanel Margin="6,0,8,12" VerticalAlignment="Top">
+                            <DockPanel Margin="0,5">
+                                <TextBlock Text="🚀 Launch on Windows Startup" Foreground="#EEEEEE" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                <CheckBox x:Name="StartupToggle" DockPanel.Dock="Right" HorizontalAlignment="Right"
+                                          Style="{StaticResource iOSToggleSwitch}"
+                                          Click="StartupToggle_Click"/>
+                            </DockPanel>
+
+                            <Rectangle Height="0.5" Fill="#1EFFFFFF" Margin="0,7"/>
+
+                            <DockPanel Margin="0,5">
+                                <TextBlock Text="📌 Always on Top" Foreground="#EEEEEE" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                <CheckBox x:Name="PinToggle" DockPanel.Dock="Right" HorizontalAlignment="Right"
+                                          Style="{StaticResource iOSToggleSwitch}"
+                                          Click="PinToggle_Click"/>
+                            </DockPanel>
+
+                            <Rectangle Height="0.5" Fill="#1EFFFFFF" Margin="0,7"/>
+
+                            <!-- Blur / Frosted Glass Setting -->
+                            <DockPanel Margin="0,5">
+                                <TextBlock Text="🌫️ Background Blur (Frosted Glass)" Foreground="#EEEEEE" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                <CheckBox x:Name="BlurToggle" DockPanel.Dock="Right" HorizontalAlignment="Right"
+                                          Style="{StaticResource iOSToggleSwitch}"
+                                          Click="BlurToggle_Click"/>
+                            </DockPanel>
+
+                            <!-- Blur Level Slider (Visible when Blur is enabled) -->
+                            <Grid x:Name="BlurSliderRow" Margin="0,5,0,4" Visibility="Collapsed">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="36"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Blur Intensity:" Foreground="#8E8E96" FontSize="11" FontWeight="Medium" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                <Slider x:Name="BlurSlider" Grid.Column="1" Style="{StaticResource iOSSlider}"
+                                        Minimum="15" Maximum="95" Value="70" SmallChange="1" LargeChange="5"
+                                        ValueChanged="BlurSlider_ValueChanged" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="BlurPercentText" Grid.Column="2" Text="70%" Foreground="#FFFFFF" FontSize="11" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            </Grid>
+
+                            <Rectangle Height="0.5" Fill="#1EFFFFFF" Margin="0,7"/>
+
+                            <!-- Screenshot Auto-Shelf Setting -->
+                            <DockPanel Margin="0,5">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Path Data="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"
+                                          Stroke="#FFFFFF" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                          Width="12" Height="12" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="📸 Auto-Add Win+Shift+S Screenshots to Shelf" Foreground="#EEEEEE" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <CheckBox x:Name="AutoShelfScreenshotsToggle" DockPanel.Dock="Right" HorizontalAlignment="Right"
+                                          Style="{StaticResource iOSToggleSwitch}"
+                                          Click="AutoShelfScreenshotsToggle_Click"/>
+                            </DockPanel>
+
+                            <Rectangle Height="0.5" Fill="#1EFFFFFF" Margin="0,10"/>
+
+                            <!-- SECTION: COMPACT ISLAND ELEMENTS -->
+                            <DockPanel Margin="0,2,0,8">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Border Width="14" Height="8" BorderBrush="#FFFFFF" BorderThickness="1.4" CornerRadius="4" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Compact Island Elements" Foreground="#FFFFFF" FontSize="12" FontWeight="Bold" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <TextBlock Text="Customizable" Foreground="#7E7E86" FontSize="10" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            </DockPanel>
+
+                            <!-- Apple iOS Grouped Card for Compact Elements -->
+                            <Border Background="#12FFFFFF" BorderBrush="#18FFFFFF" BorderThickness="1" CornerRadius="10" Padding="12,6" Margin="0,0,0,8">
+                                <StackPanel>
+                                    <!-- 1. Saat -->
+                                    <DockPanel Margin="0,5">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Path Data="M12 6v6l4 2m5-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"
+                                                  Stroke="#FFFFFF" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                                  Width="12" Height="12" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                            <TextBlock Text="Digital Clock" Foreground="#EEEEEE" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                        <CheckBox x:Name="CompactClockToggle" DockPanel.Dock="Right" HorizontalAlignment="Right"
+                                                  Style="{StaticResource iOSToggleSwitch}" Click="CompactClockToggle_Click"/>
+                                    </DockPanel>
+
+                                    <Rectangle Height="0.5" Fill="#1EFFFFFF" Margin="0,4"/>
+
+                                    <!-- 2. Tarih -->
+                                    <DockPanel Margin="0,5">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Path Data="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"
+                                                  Stroke="#FFFFFF" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                                  Width="12" Height="12" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                            <TextBlock Text="Date &amp; Day (e.g. Nov 8)" Foreground="#EEEEEE" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                        <CheckBox x:Name="CompactDateToggle" DockPanel.Dock="Right" HorizontalAlignment="Right"
+                                                  Style="{StaticResource iOSToggleSwitch}" Click="CompactDateToggle_Click"/>
+                                    </DockPanel>
+
+                                    <Rectangle Height="0.5" Fill="#1EFFFFFF" Margin="0,4"/>
+
+                                    <!-- 3. Pil Göstergesi -->
+                                    <DockPanel Margin="0,5">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Path Data="M4 6h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm15 3v4"
+                                                  Stroke="#FFFFFF" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                                  Width="13" Height="11" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                            <TextBlock Text="Battery Level &amp; Charge Icon" Foreground="#EEEEEE" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                        <CheckBox x:Name="CompactBatteryToggle" DockPanel.Dock="Right" HorizontalAlignment="Right"
+                                                  Style="{StaticResource iOSToggleSwitch}" Click="CompactBatteryToggle_Click"/>
+                                    </DockPanel>
+
+                                    <Rectangle Height="0.5" Fill="#1EFFFFFF" Margin="0,4"/>
+
+                                    <!-- 4. Hava Durumu -->
+                                    <DockPanel Margin="0,5">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Path Data="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"
+                                                  Stroke="#FFFFFF" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                                  Width="12" Height="12" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                            <TextBlock Text="Weather (Icon &amp; Temp)" Foreground="#EEEEEE" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                        <CheckBox x:Name="CompactWeatherToggle" DockPanel.Dock="Right" HorizontalAlignment="Right"
+                                                  Style="{StaticResource iOSToggleSwitch}" Click="CompactWeatherToggle_Click"/>
+                                    </DockPanel>
+
+                                    <Rectangle Height="0.5" Fill="#1EFFFFFF" Margin="0,4"/>
+
+                                    <!-- 5. Ada Rafı Sayacı -->
+                                    <DockPanel Margin="0,5">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Path Data="M19 11H5m14 0a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2m14 0V9a2 2 0 0 0-2-2M5 11V9a2 2 0 0 1 2-2m0 0V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2M7 7h10"
+                                                  Stroke="#FFFFFF" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                                  Width="12" Height="12" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                            <TextBlock Text="Shelf Item Counter (When files exist)" Foreground="#EEEEEE" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                        <CheckBox x:Name="CompactShelfToggle" DockPanel.Dock="Right" HorizontalAlignment="Right"
+                                                  Style="{StaticResource iOSToggleSwitch}" Click="CompactShelfToggle_Click"/>
+                                    </DockPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Rectangle Height="0.5" Fill="#1EFFFFFF" Margin="0,10,0,10"/>
+
+                            <!-- SECTION: ADA STİLİ (NOTCH VS PILL) -->
+                            <DockPanel Margin="0,2,0,8">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Path Data="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"
+                                          Stroke="#FFFFFF" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                          Width="12" Height="12" Stretch="Uniform" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Island Style (Layout)" Foreground="#FFFFFF" FontSize="12" FontWeight="Bold" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <TextBlock x:Name="SelectedIslandStyleNameText" Text="Notch (Attached to Top)" Foreground="#0A84FF" FontSize="10.5" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            </DockPanel>
+
+                            <!-- Apple iOS Segmented Card for Island Style (Notch vs Pill) -->
+                            <Border Background="#12FFFFFF" BorderBrush="#18FFFFFF" BorderThickness="1" CornerRadius="10" Padding="8" Margin="0,0,0,8">
+                                <UniformGrid Columns="2" Rows="1">
+                                    <!-- 1. Notch Tile -->
+                                    <Border x:Name="StyleTileNotch" Background="#240A84FF" BorderBrush="#0A84FF" BorderThickness="1.5" CornerRadius="8" Padding="10,8" Margin="3" Cursor="Hand" MouseLeftButtonDown="StyleTile_Click" Tag="notch">
+                                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <!-- Mini Notch Graphic Preview -->
+                                            <Grid Width="50" Height="20" HorizontalAlignment="Center" Margin="0,0,0,4">
+                                                <Rectangle Height="1.5" Fill="#45FFFFFF" VerticalAlignment="Top"/>
+                                                <Border Width="28" Height="12" CornerRadius="0,0,6,6" Background="#FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                                            </Grid>
+                                            <TextBlock Text="Notch" Foreground="#FFFFFF" FontSize="12.5" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                            <TextBlock Text="Attached to Top" Foreground="#8E8E96" FontSize="9.5" Margin="0,2,0,0" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- 2. Pill Tile -->
+                                    <Border x:Name="StyleTilePill" Background="#14FFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="3" Cursor="Hand" MouseLeftButtonDown="StyleTile_Click" Tag="pill">
+                                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <!-- Mini Floating Pill Graphic Preview -->
+                                            <Grid Width="50" Height="20" HorizontalAlignment="Center" Margin="0,0,0,4">
+                                                <Rectangle Height="1.5" Fill="#25FFFFFF" VerticalAlignment="Top"/>
+                                                <Border Width="26" Height="10" CornerRadius="5" Background="#FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,2"/>
+                                            </Grid>
+                                            <TextBlock Text="Pill" Foreground="#FFFFFF" FontSize="12.5" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                            <TextBlock Text="Floating Detached Bar" Foreground="#8E8E96" FontSize="9.5" Margin="0,2,0,0" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                </UniformGrid>
+                            </Border>
+
+                            <Rectangle Height="0.5" Fill="#1EFFFFFF" Margin="0,10,0,10"/>
+
+                            <!-- SECTION: YAZI TİPİ (FONT) SEÇİMİ -->
+                            <DockPanel Margin="0,2,0,8">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Path Data="M4 7V4h16v3M9 20h6M12 4v16" Stroke="#FFFFFF" StrokeThickness="1.5"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                          Width="12" Height="12" Stretch="Uniform" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Typography (Font)" Foreground="#FFFFFF" FontSize="12" FontWeight="Bold" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <TextBlock x:Name="SelectedFontNameText" Text="Inter" Foreground="#0A84FF" FontSize="10.5" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            </DockPanel>
+
+                            <!-- Apple iOS Grouped Card for Fonts (4 Selectable Tiles) -->
+                            <Border Background="#12FFFFFF" BorderBrush="#18FFFFFF" BorderThickness="1" CornerRadius="10" Padding="8" Margin="0,0,0,8">
+                                <UniformGrid Columns="2" Rows="2">
+                                    <!-- 1. Inter -->
+                                    <Border x:Name="FontTileInter" Background="#240A84FF" BorderBrush="#0A84FF" BorderThickness="1.5" CornerRadius="8" Padding="10,10" Margin="3" Cursor="Hand" MouseLeftButtonDown="FontTile_Click" Tag="inter">
+                                        <TextBlock x:Name="FontPreviewInterTitle" Text="Inter" Foreground="#FFFFFF" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+
+                                    <!-- 2. Segoe UI -->
+                                    <Border x:Name="FontTileSegoe" Background="#14FFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="1" CornerRadius="8" Padding="10,10" Margin="3" Cursor="Hand" MouseLeftButtonDown="FontTile_Click" Tag="segoe">
+                                        <TextBlock x:Name="FontPreviewSegoeTitle" Text="Segoe UI" Foreground="#FFFFFF" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+
+                                    <!-- 3. Poppins -->
+                                    <Border x:Name="FontTilePoppins" Background="#14FFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="1" CornerRadius="8" Padding="10,10" Margin="3" Cursor="Hand" MouseLeftButtonDown="FontTile_Click" Tag="poppins">
+                                        <TextBlock x:Name="FontPreviewPoppinsTitle" Text="Poppins" Foreground="#FFFFFF" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+
+                                    <!-- 4. JetBrains Mono -->
+                                    <Border x:Name="FontTileJetBrains" Background="#14FFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="1" CornerRadius="8" Padding="10,10" Margin="3" Cursor="Hand" MouseLeftButtonDown="FontTile_Click" Tag="jetbrains">
+                                        <TextBlock x:Name="FontPreviewJetBrainsTitle" Text="JetBrains Mono" Foreground="#FFFFFF" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </UniformGrid>
+                            </Border>
+
+                            <Rectangle Height="0.5" Fill="#1EFFFFFF" Margin="0,10,0,10"/>
+
+                            <!-- SECTION: ÖZELLEŞTİRİLEBİLİR ARKA PLAN RENK TEMALARI -->
+                            <DockPanel Margin="0,2,0,8">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="🎨" FontSize="12" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Island Color Themes" Foreground="#FFFFFF" FontSize="12" FontWeight="Bold" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <TextBlock x:Name="SelectedThemeNameText" Text="Expanded: Midnight Navy" Foreground="#0A84FF" FontSize="10.5" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            </DockPanel>
+
+                            <!-- Segmented Switcher: Expanded vs Compact Island -->
+                            <Border Background="#16FFFFFF" CornerRadius="8" Padding="2" HorizontalAlignment="Center" Margin="0,0,0,10">
+                                <StackPanel Orientation="Horizontal">
+                                    <Button x:Name="ThemeTargetExpandedBtn" Style="{StaticResource ThemeSegmentBtnStyle}" Click="ThemeTargetExpanded_Click"
+                                            Background="#33FFFFFF" Padding="10,4" Margin="1,0">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="🏝️" FontSize="10" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="ThemeTargetExpandedText" Text="When Expanded" FontSize="10.5" FontWeight="Bold" Foreground="#FFFFFF" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <Button x:Name="ThemeTargetCompactBtn" Style="{StaticResource ThemeSegmentBtnStyle}" Click="ThemeTargetCompact_Click"
+                                            Background="Transparent" Padding="10,4" Margin="1,0">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="💊" FontSize="10" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="ThemeTargetCompactText" Text="When Compact" FontSize="10.5" FontWeight="SemiBold" Foreground="#8E8E96" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- GROUP 1: SOLID COLORS -->
+                            <DockPanel Margin="2,4,2,6">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="⚫" FontSize="9.5" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Solid Colors" Foreground="#E5E5EA" FontSize="11" FontWeight="Bold" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <TextBlock Text="Pure &amp; Minimal" Foreground="#7E7E86" FontSize="9.5" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            </DockPanel>
+
+                            <UniformGrid Columns="4" Margin="0,0,0,10">
+                                <!-- 1. Black -->
+                                <Border x:Name="ThemeTile_oled_black" Style="{StaticResource ThemeTileStyle}" Tag="oled_black" MouseLeftButtonDown="ThemeTile_Click" ToolTip="Black">
+                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                        <Grid Width="26" Height="26">
+                                            <Ellipse Width="24" Height="24" Fill="#000000" Stroke="#45FFFFFF" StrokeThickness="1.5"/>
+                                            <TextBlock x:Name="ThemeCheck_oled_black" Text="✓" Foreground="#0A84FF" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Visible"/>
+                                        </Grid>
+                                        <TextBlock Text="Black" Foreground="#E5E5EA" FontSize="9" FontWeight="Medium" Margin="0,4,0,0" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- 2. Space Gray -->
+                                <Border x:Name="ThemeTile_space_gray" Style="{StaticResource ThemeTileStyle}" Tag="space_gray" MouseLeftButtonDown="ThemeTile_Click" ToolTip="Space Gray (Titanium Gray)">
+                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                        <Grid Width="26" Height="26">
+                                            <Ellipse Width="24" Height="24" Fill="#18181C" Stroke="#8E8E96" StrokeThickness="1.5"/>
+                                            <TextBlock x:Name="ThemeCheck_space_gray" Text="✓" Foreground="#0A84FF" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                        </Grid>
+                                        <TextBlock Text="Space Gray" Foreground="#E5E5EA" FontSize="9" FontWeight="Medium" Margin="0,4,0,0" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- 3. Deep Navy -->
+                                <Border x:Name="ThemeTile_solid_navy" Style="{StaticResource ThemeTileStyle}" Tag="solid_navy" MouseLeftButtonDown="ThemeTile_Click" ToolTip="Deep Navy (Solid Deep Navy)">
+                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                        <Grid Width="26" Height="26">
+                                            <Ellipse Width="24" Height="24" Fill="#080E1C" Stroke="#0A84FF" StrokeThickness="1.5"/>
+                                            <TextBlock x:Name="ThemeCheck_solid_navy" Text="✓" Foreground="#0A84FF" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                        </Grid>
+                                        <TextBlock Text="Deep Navy" Foreground="#E5E5EA" FontSize="9" FontWeight="Medium" Margin="0,4,0,0" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- 4. Dark Forest -->
+                                <Border x:Name="ThemeTile_solid_forest" Style="{StaticResource ThemeTileStyle}" Tag="solid_forest" MouseLeftButtonDown="ThemeTile_Click" ToolTip="Dark Forest (Solid Deep Pine)">
+                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                        <Grid Width="26" Height="26">
+                                            <Ellipse Width="24" Height="24" Fill="#06160E" Stroke="#30D158" StrokeThickness="1.5"/>
+                                            <TextBlock x:Name="ThemeCheck_solid_forest" Text="✓" Foreground="#0A84FF" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                        </Grid>
+                                        <TextBlock Text="Dark Forest" Foreground="#E5E5EA" FontSize="9" FontWeight="Medium" Margin="0,4,0,0" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                            </UniformGrid>
+
+                            <!-- GROUP 2: DARK GRADIENTS -->
+                            <DockPanel Margin="2,2,2,6">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="✨" FontSize="9.5" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Dark Gradients" Foreground="#E5E5EA" FontSize="11" FontWeight="Bold" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <TextBlock Text="Dark &amp; Atmospheric" Foreground="#7E7E86" FontSize="9.5" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            </DockPanel>
+
+                            <UniformGrid Columns="4" Rows="2" Margin="0,0,0,6">
+                                <!-- 1. Midnight Navy -->
+                                <Border x:Name="ThemeTile_midnight_navy" Style="{StaticResource ThemeTileStyle}" Tag="midnight_navy" MouseLeftButtonDown="ThemeTile_Click" ToolTip="Midnight Navy (Dark Sapphire &amp; Navy)">
+                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                        <Grid Width="26" Height="26">
+                                            <Ellipse Width="24" Height="24" Stroke="#0A84FF" StrokeThickness="1.5">
+                                                <Ellipse.Fill>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                        <GradientStop Color="#12244C" Offset="0"/>
+                                                        <GradientStop Color="#0A1430" Offset="0.5"/>
+                                                        <GradientStop Color="#030712" Offset="1"/>
+                                                    </LinearGradientBrush>
+                                                </Ellipse.Fill>
+                                            </Ellipse>
+                                            <TextBlock x:Name="ThemeCheck_midnight_navy" Text="✓" Foreground="#0A84FF" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                        </Grid>
+                                        <TextBlock Text="Midnight" Foreground="#E5E5EA" FontSize="9" FontWeight="Medium" Margin="0,4,0,0" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- 2. Aurora Borealis -->
+                                <Border x:Name="ThemeTile_aurora_borealis" Style="{StaticResource ThemeTileStyle}" Tag="aurora_borealis" MouseLeftButtonDown="ThemeTile_Click" ToolTip="Aurora Borealis (Emerald &amp; Teal)">
+                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                        <Grid Width="26" Height="26">
+                                            <Ellipse Width="24" Height="24" Stroke="#30D158" StrokeThickness="1.5">
+                                                <Ellipse.Fill>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                        <GradientStop Color="#0C3424" Offset="0"/>
+                                                        <GradientStop Color="#082028" Offset="0.5"/>
+                                                        <GradientStop Color="#020C12" Offset="1"/>
+                                                    </LinearGradientBrush>
+                                                </Ellipse.Fill>
+                                            </Ellipse>
+                                            <TextBlock x:Name="ThemeCheck_aurora_borealis" Text="✓" Foreground="#0A84FF" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                        </Grid>
+                                        <TextBlock Text="Aurora" Foreground="#E5E5EA" FontSize="9" FontWeight="Medium" Margin="0,4,0,0" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- 3. Cosmic Violet -->
+                                <Border x:Name="ThemeTile_deep_violet" Style="{StaticResource ThemeTileStyle}" Tag="deep_violet" MouseLeftButtonDown="ThemeTile_Click" ToolTip="Cosmic Violet (Dark Nebula &amp; Indigo)">
+                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                        <Grid Width="26" Height="26">
+                                            <Ellipse Width="24" Height="24" Stroke="#BF5AF2" StrokeThickness="1.5">
+                                                <Ellipse.Fill>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                        <GradientStop Color="#341046" Offset="0"/>
+                                                        <GradientStop Color="#20082C" Offset="0.5"/>
+                                                        <GradientStop Color="#080210" Offset="1"/>
+                                                    </LinearGradientBrush>
+                                                </Ellipse.Fill>
+                                            </Ellipse>
+                                            <TextBlock x:Name="ThemeCheck_deep_violet" Text="✓" Foreground="#0A84FF" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                        </Grid>
+                                        <TextBlock Text="Cosmic" Foreground="#E5E5EA" FontSize="9" FontWeight="Medium" Margin="0,4,0,0" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- 4. Sunset Crimson -->
+                                <Border x:Name="ThemeTile_sunset_crimson" Style="{StaticResource ThemeTileStyle}" Tag="sunset_crimson" MouseLeftButtonDown="ThemeTile_Click" ToolTip="Sunset Crimson (Ruby &amp; Ember)">
+                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                        <Grid Width="26" Height="26">
+                                            <Ellipse Width="24" Height="24" Stroke="#FF453A" StrokeThickness="1.5">
+                                                <Ellipse.Fill>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                        <GradientStop Color="#3E0E16" Offset="0"/>
+                                                        <GradientStop Color="#26080E" Offset="0.5"/>
+                                                        <GradientStop Color="#0A0204" Offset="1"/>
+                                                    </LinearGradientBrush>
+                                                </Ellipse.Fill>
+                                            </Ellipse>
+                                            <TextBlock x:Name="ThemeCheck_sunset_crimson" Text="✓" Foreground="#0A84FF" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                        </Grid>
+                                        <TextBlock Text="Crimson" Foreground="#E5E5EA" FontSize="9" FontWeight="Medium" Margin="0,4,0,0" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- 5. Cyberpunk -->
+                                <Border x:Name="ThemeTile_cyber_night" Style="{StaticResource ThemeTileStyle}" Tag="cyber_night" MouseLeftButtonDown="ThemeTile_Click" ToolTip="Cyberpunk (Neon Indigo &amp; Fuchsia)">
+                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                        <Grid Width="26" Height="26">
+                                            <Ellipse Width="24" Height="24" Stroke="#7D5CE6" StrokeThickness="1.5">
+                                                <Ellipse.Fill>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                        <GradientStop Color="#241058" Offset="0"/>
+                                                        <GradientStop Color="#300634" Offset="0.5"/>
+                                                        <GradientStop Color="#0A0216" Offset="1"/>
+                                                    </LinearGradientBrush>
+                                                </Ellipse.Fill>
+                                            </Ellipse>
+                                            <TextBlock x:Name="ThemeCheck_cyber_night" Text="✓" Foreground="#0A84FF" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                        </Grid>
+                                        <TextBlock Text="Cyberpunk" Foreground="#E5E5EA" FontSize="9" FontWeight="Medium" Margin="0,4,0,0" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- 6. Abyssal Ocean -->
+                                <Border x:Name="ThemeTile_abyssal_ocean" Style="{StaticResource ThemeTileStyle}" Tag="abyssal_ocean" MouseLeftButtonDown="ThemeTile_Click" ToolTip="Abyssal Ocean (Dark Abyss Teal)">
+                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                        <Grid Width="26" Height="26">
+                                            <Ellipse Width="24" Height="24" Stroke="#40C8E0" StrokeThickness="1.5">
+                                                <Ellipse.Fill>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                        <GradientStop Color="#0A2A38" Offset="0"/>
+                                                        <GradientStop Color="#061A24" Offset="0.5"/>
+                                                        <GradientStop Color="#01080E" Offset="1"/>
+                                                    </LinearGradientBrush>
+                                                </Ellipse.Fill>
+                                            </Ellipse>
+                                            <TextBlock x:Name="ThemeCheck_abyssal_ocean" Text="✓" Foreground="#0A84FF" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                        </Grid>
+                                        <TextBlock Text="Abyssal" Foreground="#E5E5EA" FontSize="8.5" FontWeight="Medium" Margin="0,4,0,0" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- 7. Amber Glow -->
+                                <Border x:Name="ThemeTile_cyber_amber" Style="{StaticResource ThemeTileStyle}" Tag="cyber_amber" MouseLeftButtonDown="ThemeTile_Click" ToolTip="Amber Glow (Molten Gold &amp; Bronze)">
+                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                        <Grid Width="26" Height="26">
+                                            <Ellipse Width="24" Height="24" Stroke="#FF9F0A" StrokeThickness="1.5">
+                                                <Ellipse.Fill>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                        <GradientStop Color="#381C04" Offset="0"/>
+                                                        <GradientStop Color="#220E02" Offset="0.5"/>
+                                                        <GradientStop Color="#0A0400" Offset="1"/>
+                                                    </LinearGradientBrush>
+                                                </Ellipse.Fill>
+                                            </Ellipse>
+                                            <TextBlock x:Name="ThemeCheck_cyber_amber" Text="✓" Foreground="#0A84FF" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                        </Grid>
+                                        <TextBlock Text="Amber" Foreground="#E5E5EA" FontSize="9" FontWeight="Medium" Margin="0,4,0,0" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- 8. Glacier Cyan -->
+                                <Border x:Name="ThemeTile_glacier_cyan" Style="{StaticResource ThemeTileStyle}" Tag="glacier_cyan" MouseLeftButtonDown="ThemeTile_Click" ToolTip="Glacier Cyan (Sapphire &amp; Glacier)">
+                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                        <Grid Width="26" Height="26">
+                                            <Ellipse Width="24" Height="24" Stroke="#64D2FF" StrokeThickness="1.5">
+                                                <Ellipse.Fill>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                        <GradientStop Color="#102E42" Offset="0"/>
+                                                        <GradientStop Color="#081C28" Offset="0.5"/>
+                                                        <GradientStop Color="#020810" Offset="1"/>
+                                                    </LinearGradientBrush>
+                                                </Ellipse.Fill>
+                                            </Ellipse>
+                                            <TextBlock x:Name="ThemeCheck_glacier_cyan" Text="✓" Foreground="#0A84FF" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                        </Grid>
+                                        <TextBlock Text="Glacier" Foreground="#E5E5EA" FontSize="9" FontWeight="Medium" Margin="0,4,0,0" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                            </UniformGrid>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <!-- Detached Multi-Activity Compact Timer Bubble (Outside Island on the Right) -->
+        <Grid x:Name="CompactTimerBubble" Width="34" Height="34" HorizontalAlignment="Left" VerticalAlignment="Top"
+              Margin="358,0,0,0" Opacity="0" IsHitTestVisible="False" Cursor="Hand"
+              MouseLeftButtonDown="CompactTimerBubble_MouseLeftButtonDown" RenderTransformOrigin="0.5,0.5">
+            <Grid.RenderTransform>
+                <ScaleTransform x:Name="CompactTimerBubbleScale" ScaleX="0" ScaleY="0"/>
+            </Grid.RenderTransform>
+            <Border Background="#000000" CornerRadius="17">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="8" ShadowDepth="1" Opacity="0.35" Color="#000000"/>
+                </Border.Effect>
+                <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <!-- Dynamic Timer/Stopwatch Lucide Icon: Green for Stopwatch, Orange for Countdown Timer -->
+                    <Path x:Name="CompactTimerBubbleIcon"
+                          Data="M10 2h4 M12 14l3-3 M4 14a8 8 0 1 0 16 0 8 8 0 1 0-16 0"
+                          Stroke="#FF9F0A" StrokeThickness="2.3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                          Width="16" Height="16" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
