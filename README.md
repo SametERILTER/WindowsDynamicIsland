@@ -1,7 +1,3 @@
-
-
-https://github.com/user-attachments/assets/15f85ba0-2955-4ace-bc0a-f309d8f7d347
-
 # Windows Dynamic Island
 
 A customizable **Dynamic Island** utility for Windows 10 & 11 built with **.NET 8** and **WPF**. Features smooth high-refresh-rate morphing animations (up to 144Hz), **Notch** and **Floating Pill** layouts, live media controls, Formula 1 telemetry, weather, system monitoring, clipboard history, and a drag-and-drop file shelf.
@@ -15,8 +11,8 @@ A customizable **Dynamic Island** utility for Windows 10 & 11 built with **.NET 
 
 ## Preview
 
-<!-- Tip: On GitHub, edit README.md and drag & drop assets/demo.mp4 here to embed a native inline video player -->
-[Watch Demo Video (assets/demo.mp4)](assets/demo.mp4)
+https://github.com/user-attachments/assets/15f85ba0-2955-4ace-bc0a-f309d8f7d347
+
 ---
 
 ## Features
@@ -41,6 +37,10 @@ A customizable **Dynamic Island** utility for Windows 10 & 11 built with **.NET 
 - Drag and drop files or images directly onto the island to keep them accessible across apps.
 - Drag files right back out into Discord, Slack, browsers, or Explorer.
 - **Auto-Screenshot Integration:** Automatically captures `Win + Shift + S` snips onto the shelf with one-click snip trigger.
+
+<p align="center">
+  <img src="assets/island-shelf.png" alt="Windows Dynamic Island - Media Player and Island Shelf" width="560" />
+</p>
 
 ### Deep Customization
 - **12 Curated Themes:** 4 solid minimal shades + 8 dark atmospheric gradients, configurable **independently** for Compact and Expanded states.
